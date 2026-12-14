@@ -91,11 +91,11 @@ public class Usuario {
     }
 
     public String getSenha() {
-        return senha;
+        return senha_hash;
     }
 
     public void setSenha(String senha) {
-        this.senha = senha;
+        this.senha_hash = senha;
     }
     
     public PerfilUsuario getPerfil() {
