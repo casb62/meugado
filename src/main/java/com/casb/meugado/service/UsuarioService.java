@@ -6,6 +6,7 @@ import com.casb.meugado.model.Usuario;
 import com.casb.meugado.repository.UsuarioRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -16,6 +17,9 @@ public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @Transactional(readOnly = true)
     public List<UsuarioResponseDTO> listarTodos() {
         return usuarioRepository.findAll()
@@ -23,7 +27,6 @@ public class UsuarioService {
                 .map(UsuarioResponseDTO::new)
                 .toList();
     }
-    
     @Transactional(readOnly = true)
     public UsuarioResponseDTO buscarPorId(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
@@ -39,7 +42,7 @@ public class UsuarioService {
         if (usuarioRepository.existsByCpf(dto.cpf())) {
             throw new IllegalArgumentException("Já existe um usuário cadastrado com este CPF.");
         }
-        
+
         Usuario usuario = new Usuario();
         copiarDtoParaEntidade(dto, usuario);
 
@@ -58,7 +61,7 @@ public class UsuarioService {
         if (usuarioRepository.existsByCpfAndIdNot(dto.cpf(), id)) {
             throw new IllegalArgumentException("Já existe outro usuário cadastrado com este CPF.");
         }
-
+        
         copiarDtoParaEntidade(dto, usuario);
 
         Usuario atualizado = usuarioRepository.save(usuario);
@@ -72,13 +75,14 @@ public class UsuarioService {
         }
         usuarioRepository.deleteById(id);
     }
-    
+
     private void copiarDtoParaEntidade(UsuarioRequestDTO dto, Usuario usuario) {
         usuario.setNome(dto.nome());
         usuario.setFone(dto.fone());
         usuario.setCpf(dto.cpf());
         usuario.setEmail(dto.email());
-        usuario.setSenha(dto.senha()); // Obs: se adicionar Spring Security depois, aplique passwordEncoder.encode(dto.senha()) aqui
+        // Criptografa a senha com BCrypt antes de salvar no PostgreSQL
+        usuario.setSenha(passwordEncoder.encode(dto.senha()));
         usuario.setPerfil(dto.perfil());
         usuario.setAtivo(dto.ativo());
     }
