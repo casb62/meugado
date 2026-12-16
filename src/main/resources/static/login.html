@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Login - MeuGado</title>
+	<!-- Importação do arquivo CSS externo (ajuste para ./css/style.css se estiver usando o CSS unificado) -->
+	<link rel="stylesheet" href="./css/login.css">
+</head>
+
+<body>
+
+	<div class="container">
+		<!-- Parte Vertical Esquerda -->
+		<div class="left-side">
+			<h1>MeuGado</h1>
+			<p>Sistema de gestão pecuária. Controle seu rebanho, fazendas, vacinações, clientes e fornecedores em um só
+				lugar.</p>
+		</div>
+
+		<!-- Parte Vertical Direita -->
+		<div class="right-side">
+			<div class="login-box">
+				<h2>Bem-vindo</h2>
+				<p class="subtitle">Informe suas credenciais para acessar o painel.</p>
+
+				<!-- Mensagens de feedback via parâmetros da URL (?error ou ?logout) -->
+				<div id="msg-erro" class="alert alert-danger" style="display: none;">
+					E-mail ou senha inválidos. Tente novamente.
+				</div>
+				<div id="msg-logout" class="alert alert-success" style="display: none;">
+					Você saiu do sistema com segurança.
+				</div>
+
+				<div id="msg-cadastro" class="alert alert-success" style="display: none;">
+					Cadastro realizado com sucesso! Faça seu login.
+				</div>
+
+				<!-- Formulário processado pelo Spring Security -->
+				<form action="/login" method="POST">
+					<div class="input-group">
+						<label for="username">E-mail</label>
+						<input type="email" id="username" name="username" class="input-control"
+							placeholder="seuemail@exemplo.com" required autofocus>
+					</div>
+
+					<div class="input-group">
+						<label for="password">Senha</label>
+						<input type="password" id="password" name="password" class="input-control"
+							placeholder="Digite sua senha" required>
+					</div>
+
+					<button type="submit" class="btn btn-primary btn-block">Entrar no sistema</button>
+				</form>
+
+				<div class="divider">ou</div>
+
+				<!-- Botão para página cadastro -->
+				<a href="/cadastro.html" class="btn btn-secondary btn-block">Ainda não tem conta? Cadastre-se</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Importação do JavaScript externo -->
+	<script src="/js/login.js"></script>
+</body>
+
+</html>
