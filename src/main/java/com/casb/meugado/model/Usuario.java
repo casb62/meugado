@@ -2,13 +2,17 @@ package com.casb.meugado.model;
 
 import com.casb.meugado.model.enums.PerfilUsuario;
 import jakarta.persistence.*;
+import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Entity
 @Table(name = "usuarios")
-public class Usuario {
+public class Usuario implements Serializable {
 
-    @Id
+	private static final long serialVersionUID = 1L;
+
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -49,7 +53,21 @@ public class Usuario {
 
     public Usuario() {}
 
-    // Getters e Setters
+    public Usuario(Long id, String nome, String fone, String cpf, String email, String senha_hash, PerfilUsuario perfil,
+			Boolean ativo, LocalDateTime criadoEm) {
+		super();
+		this.id = id;
+		this.nome = nome;
+		this.fone = fone;
+		this.cpf = cpf;
+		this.email = email;
+		this.senha_hash = senha_hash;
+		this.perfil = perfil;
+		this.ativo = ativo;
+		this.criadoEm = criadoEm;
+	}
+
+	// Getters e Setters
     public Long getId() {
         return id;
     }
@@ -121,4 +139,21 @@ public class Usuario {
     public void setCriadoEm(LocalDateTime criadoEm) {
         this.criadoEm = criadoEm;
     }
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Usuario other = (Usuario) obj;
+		return Objects.equals(id, other.id);
+	}
 }

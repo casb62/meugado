@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Cadastro - MeuGado</title>
+	<!-- Importação do arquivo CSS externo -->
+	<link rel="stylesheet" href="./css/login-cadastro.css">
+</head>
+
+<body>
+
+	<div class="container">
+		<!-- Parte Vertical Esquerda -->
+		<div class="left-side">
+			<h1>Junte-se ao MeuGado!</h1>
+			<p>Crie sua conta gratuita em poucos segundos para gerenciar propriedades, acompanhar o rebanho,
+				controlar vacinações e emitir relatórios completos.</p>
+		</div>
+
+		<!-- Parte Vertical Direita -->
+		<div class="right-side">
+			<div class="login-box">
+				<h2>Criar nova conta</h2>
+				<p class="subtitle">Preencha os campos abaixo para se cadastrar</p>
+
+				<!-- Alerta de erro dinâmico -->
+				<div id="msg-erro" class="alert alert-danger" style="display: none;"></div>
+
+				<form id="form-cadastro">
+					<div class="input-group">
+						<label for="nome">Nome completo</label>
+						<input type="text" id="nome" name="nome" placeholder="Seu nome" required autofocus>
+					</div>
+
+					<div class="input-group">
+						<label for="fone">Telefone</label>
+						<input type="text" id="fone" name="fone" maxlength="13" placeholder="Ex: 19999999999" required>
+					</div>
+
+					<div class="input-group">
+						<label for="cpf">CPF</label>
+						<input type="text" id="cpf" name="cpf" maxlength="14" placeholder="000.000.000-00" required>
+					</div>
+
+					<div class="input-group">
+						<label for="email">E-mail</label>
+						<input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+					</div>
+
+					<div class="input-group">
+						<label for="senha">Senha</label>
+						<input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+					</div>
+
+					<div class="input-group">
+						<label for="confirmar-senha">Confirmar senha</label>
+						<input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="Repita a senha"
+							required>
+					</div>
+
+					<div class="btn-group">
+						<button type="submit" id="btn-salvar" class="btn btn-primary btn-block">Finalizar
+							Cadastro</button>
+						<!-- Link para retornar à tela de login -->
+						<a href="/login.html" class="btn btn-secondary">Já tenho uma conta</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- Importação do JavaScript externo -->
+	<script src="./js/cadastro.js"></script>
+</body>
+
+</html>
