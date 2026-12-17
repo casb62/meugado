@@ -1,35 +1,41 @@
 /* ==========================================================================
-   1. VARIÁVEIS GLOBAIS E PALETA DE CORES (VERDE FLORESTA & TERRACOTA)
+   1. VARIÁVEIS GLOBAIS — ESQUEMA DE CORES TRIÁDICO (MEUGADO)
+      Tríade: Verde Floresta (145°) + Terracota/Âmbar (28°) + Índigo/Azul (236°)
    ========================================================================== */
 :root {
-    /* Cores Principais */
+    /* Cor 1: Verde Floresta (Dominante / Institucional) */
     --verde-floresta: #1b4332;
     --verde-floresta-hover: #122e22;
     --verde-medio: #2d6a4f;
     --verde-suave: #d8f3dc;
 
+    /* Cor 2: Terracota (Secundária / Ações de Destaque) */
     --terracota: #bc6c25;
     --terracota-hover: #9c561b;
     --terracota-suave: #faedcd;
 
-     /* Neutros e Fundos */
-    --bg-sistema: #f4f6f4;
-    --bg-card: #ffffff;
-    --texto-principal: #212529;
-    --texto-secundario: #5c6670;
-    --borda-cor: #dee2e6;
+    /* Cor 3: Índigo Profundo (Terciária Triádica / Links, Relatórios e Filtros) */
+    --indigo-triade: #3b429f;
+    --indigo-triade-hover: #2c317a;
+    --indigo-suave: #e0e7ff;
 
-    /* Feedback / Status */
+    /* Neutros e Superfícies */
+    --bg-sistema: #f4f6f4;
+    --bg-superficie: #ffffff;
+    --texto-principal: #1f2937;
+    --texto-secundario: #6b7280;
+    --borda-cor: #d1d5db;
+
+    /* Semânticas (Alertas e Status) */
     --sucesso: #2d6a4f;
     --perigo: #c1121f;
     --perigo-hover: #9b0e19;
-    --aviso: #e09f3e;
+    --aviso: #d97706;
 
-    /* Dimensões do Layout */
+    /* Dimensões Estruturais */
     --topbar-height: 60px;
     --sidebar-width: 250px;
-    --border-radius: 8px;
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --border-radius: 6px;
 }
 
 /* ==========================================================================
@@ -39,11 +45,11 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: var(--bg-sistema);
+    background-color: var(--bg-superficie);
     color: var(--texto-principal);
     line-height: 1.5;
     font-size: 0.95rem;
@@ -54,84 +60,119 @@ a {
     color: inherit;
 }
 
-/* ==========================================================================
-   3. COMPONENTES REUTILIZÁVEIS (BOTÕES, FORMULÁRIOS, CARDS E ALERTAS)
-   ========================================================================== */
-.card {
-    background-color: var(--bg-card);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-card);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    border: 1px solid var(--borda-cor);
-}
-
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--bg-sistema);
-}
-
-.card-title {
-    font-size: 1.2rem;
+/* Links textuais dentro de conteúdos e tabelas */
+.text-link {
+    color: var(--indigo-triade);
     font-weight: 600;
-    color: var(--verde-floresta);
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s;
 }
 
-/* Botões */
+.text-link:hover {
+    color: var(--indigo-triade-hover);
+}
+
+/* ==========================================================================
+   3. BOTÕES UNIFICADOS (COMPATÍVEL COM LOGIN, CADASTRO E CRUDS)
+   ========================================================================== */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.6rem 1.2rem;
-    font-size: 0.9rem;
+    padding: 0.65rem 1.2rem;
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
     font-weight: 600;
-    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
 }
 
 .btn:active {
     transform: scale(0.98);
 }
 
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
 .btn-block {
+    display: flex;
     width: 100%;
 }
 
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+}
+
+/* Botão Primário (Verde Floresta) */
 .btn-primary {
-    background-color: var(--verde-floresta);
+    background-color: var(--verde-medio);
     color: #ffffff;
 }
 
 .btn-primary:hover {
-    background-color: var(--verde-floresta-hover);
+    background-color: var(--verde-floresta);
 }
 
+/* Botão Secundário (Contorno Verde / Hover Terracota Suave) */
 .btn-secondary {
+    background-color: transparent;
+    color: var(--verde-medio);
+    border: 2px solid var(--verde-medio);
+}
+
+.btn-secondary:hover {
+    background-color: var(--terracota-suave);
+    border-color: var(--terracota);
+    color: var(--terracota-hover);
+}
+
+/* Botão Terracota (Ações de Destaque / Exportar / Sair) */
+.btn-terracota {
     background-color: var(--terracota);
     color: #ffffff;
 }
 
-.btn-secondary:hover {
+.btn-terracota:hover {
     background-color: var(--terracota-hover);
 }
 
+/* Botão Terciário Triádico (Índigo — Relatórios, Filtros, Detalhes) */
+.btn-info {
+    background-color: var(--indigo-triade);
+    color: #ffffff;
+}
+
+.btn-info:hover {
+    background-color: var(--indigo-triade-hover);
+}
+
+/* Botão Contorno Neutro/Verde (Editar, Limpar, Cancelar) */
 .btn-outline {
-    background-color: transparent;
-    border: 1px solid var(--verde-floresta);
-    color: var(--verde-floresta);
+    background-color: #ffffff;
+    border: 1px solid var(--verde-medio);
+    color: var(--verde-medio);
 }
 
 .btn-outline:hover {
     background-color: var(--verde-suave);
 }
 
+/* Botão Perigo (Excluir / Inativar) */
 .btn-danger {
     background-color: var(--perigo);
     color: #ffffff;
@@ -141,61 +182,13 @@ a {
     background-color: var(--perigo-hover);
 }
 
-.btn-sm {
-    padding: 0.35rem 0.7rem;
-    font-size: 0.8rem;
-}
-
-/* Formulários de CRUD */
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-}
-
-.form-group {
-    margin-bottom: 1rem;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-weight: 600;
-    color: var(--texto-principal);
-    font-size: 0.88rem;
-}
-
-.form-control {
-    width: 100%;
-    padding: 0.65rem 0.85rem;
-    border: 1px solid var(--borda-cor);
-    border-radius: 6px;
-    font-size: 0.95rem;
-    background-color: #ffffff;
-    color: var(--texto-principal);
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.form-control:focus {
-    outline: none;
-    border-color: var(--verde-medio);
-    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
-}
-
-.form-actions {
-    display: flex;
-    gap: 0.75rem;
-    justify-content: flex-end;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--borda-cor);
-}
-
-/* Alertas */
+/* ==========================================================================
+   4. ALERTAS E MENSAGENS DE FEEDBACK
+   ========================================================================== */
 .alert {
     padding: 0.75rem 1rem;
-    border-radius: 6px;
-    margin-bottom: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.25rem;
     font-size: 0.9rem;
     font-weight: 500;
 }
@@ -212,273 +205,456 @@ a {
     border: 1px solid #b7e4c7;
 }
 
+.alert-warning {
+    background-color: var(--terracota-suave);
+    color: var(--terracota-hover);
+    border: 1px solid #f3d5a5;
+}
+
 /* ==========================================================================
-   4. TELAS DE AUTENTICAÇÃO (LOGIN E CADASTRO)
+   5. TELAS DE LOGIN E CADASTRO (COMPATÍVEL COM SUAS CLASSES ATUAIS)
    ========================================================================== */
-body.auth-body {
-    background: linear-gradient(135deg, var(--verde-floresta) 0%, var(--verde-medio) 100%);
+.container {
+    display: flex;
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-}
-
-.auth-wrapper {
-    display: flex;
-    background-color: var(--bg-card);
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    overflow: hidden;
     width: 100%;
-    max-width: 850px;
+    background-color: var(--bg-superficie);
 }
 
-/* Coluna esquerda decorativa (duas partes verticais) */
-.auth-brand-side {
-    flex: 1;
-    background-color: var(--terracota);
+/* Lado Esquerdo: Identidade Visual */
+.left-side {
+    flex: 2;
+    background: linear-gradient(135deg, var(--verde-floresta) 0%, var(--verde-medio) 65%, var(--terracota) 100%);
     color: #ffffff;
-    padding: 2.5rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
-}
-
-.auth-brand-side h1 {
-    font-size: 2rem;
-    margin-bottom: 0.75rem;
-}
-
-.auth-brand-side p {
-    font-size: 0.95rem;
-    opacity: 0.92;
-}
-
-/* Coluna direita com o formulário */
-.auth-form-side {
-    flex: 1.2;
-    padding: 2.5rem;
-}
-
-.auth-form-side h2 {
-    color: var(--verde-floresta);
-    margin-bottom: 0.25rem;
-}
-
-.auth-subtitle {
-    color: var(--texto-secundario);
-    font-size: 0.88rem;
-    margin-bottom: 1.5rem;
-}
-
-.auth-divider {
+    align-items: center;
+    padding: 40px;
     text-align: center;
-    margin: 1rem 0;
+}
+
+.left-side h1 {
+    font-size: 2.6rem;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.left-side p {
+    font-size: 1.1rem;
+    max-width: 420px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Lado Direito: Caixa de Formulário */
+.right-side {
+    flex: 1.2;
+    background-color: var(--bg-superficie);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h2 {
+    font-size: 1.8rem;
+    color: var(--verde-floresta);
+    margin-bottom: 6px;
+}
+
+.login-box .subtitle {
     color: var(--texto-secundario);
-    font-size: 0.85rem;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.divider {
+    text-align: center;
+    margin: 14px 0;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
 }
 
 /* ==========================================================================
-   5. LAYOUT DO SISTEMA (MENU FIXO SUPERIOR + BARRA LATERAL + CONTEÚDO)
+   6. FORMULÁRIOS E INPUTS (LOGIN, CADASTRO E TODOS OS CRUDS)
    ========================================================================== */
-.topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--topbar-height);
-    background-color: var(--verde-floresta);
-    color: #ffffff;
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.input-group,
+.form-group {
+    margin-bottom: 16px;
+}
+
+.input-group label,
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--texto-principal);
+    font-size: 0.88rem;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea,
+.input-control,
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda-cor);
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--texto-principal);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus,
+.input-control:focus,
+.form-control:focus {
+    outline: none;
+    border-color: var(--indigo-triade);
+    box-shadow: 0 0 0 3px rgba(59, 66, 159, 0.15);
+}
+
+.form-actions {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bg-sistema);
+}
+
+/* ==========================================================================
+   7. LAYOUT INTERNO DO SISTEMA (TOP-NAV + CONTEXT-BAR + WORKSPACE)
+   ========================================================================== */
+header {
+    position: sticky;
+    top: 0;
     z-index: 1000;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.topbar-brand {
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+.top-nav {
+    background-color: var(--verde-floresta);
+    color: #ffffff;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
 }
 
-.topbar-brand span {
+.top-nav .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.top-nav .logo span {
     color: var(--terracota-suave);
 }
 
-.topbar-user {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: 0.9rem;
-}
-
-/* Barra Lateral Fixa */
-.sidebar {
-    position: fixed;
-    top: var(--topbar-height);
-    left: 0;
-    bottom: 0;
-    width: var(--sidebar-width);
-    background-color: #ffffff;
-    border-right: 1px solid var(--borda-cor);
-    padding: 1rem 0;
-    overflow-y: auto;
-    z-index: 900;
-}
-
-.sidebar-section-title {
-    padding: 0.5rem 1.25rem;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--texto-secundario);
-    font-weight: 700;
-    margin-top: 0.5rem;
-}
-
-.sidebar-menu {
+.global-menu ul {
     list-style: none;
-}
-
-.sidebar-link {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.7rem 1.25rem;
-    color: var(--texto-principal);
-    font-weight: 500;
-    border-left: 4px solid transparent;
-    transition: all 0.2s;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
-.sidebar-link:hover {
-    background-color: var(--bg-sistema);
-    color: var(--verde-floresta);
-}
-
-.sidebar-link.active {
-    background-color: var(--verde-suave);
-    color: var(--verde-floresta);
-    border-left-color: var(--terracota);
-    font-weight: 600;
-}
-
-/* Submenu Contextual da Barra Lateral */
-.sidebar-submenu {
-    list-style: none;
-    background-color: #fafafa;
-    border-bottom: 1px solid var(--borda-cor);
-}
-
-.sidebar-submenu a {
+.global-menu a {
     display: block;
-    padding: 0.55rem 1.25rem 0.55rem 2.25rem;
-    font-size: 0.88rem;
-    color: var(--texto-secundario);
-    transition: color 0.2s;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    color: #e5e7eb;
+    transition: background-color 0.2s, color 0.2s;
 }
 
-.sidebar-submenu a:hover,
-.sidebar-submenu a.active {
-    color: var(--terracota);
-    font-weight: 600;
-}
-
-/* Área Principal de Conteúdo */
-.main-content {
-    margin-top: var(--topbar-height);
-    margin-left: var(--sidebar-width);
-    padding: 2rem;
-    min-height: calc(100vh - var(--topbar-height));
-}
-
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-}
-
-.page-header h1 {
-    font-size: 1.5rem;
-    color: var(--verde-floresta);
-}
-
-/* ==========================================================================
-   6. TABELAS DE LISTAGEM (CRUD) E BADGES
-   ========================================================================== */
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: 0.9rem;
-}
-
-.table thead {
-    background-color: var(--verde-floresta);
+.global-menu a:hover {
+    background-color: var(--verde-medio);
     color: #ffffff;
 }
 
-.table th,
-.table td {
-    padding: 0.8rem 1rem;
-    border-bottom: 1px solid var(--borda-cor);
-}
-
-.table tbody tr:hover {
-    background-color: #f8faf8;
-}
-
-.table-actions {
-    display: flex;
-    gap: 0.4rem;
-}
-
-/* Badges de Status */
-.badge {
-    display: inline-block;
-    padding: 0.25rem 0.6rem;
-    font-size: 0.78rem;
+.global-menu a.ativo {
+    background-color: var(--terracota);
+    color: #ffffff;
     font-weight: 600;
-    border-radius: 12px;
 }
 
-.badge-ativo {
+/* Barra de Contexto (Fazenda Ativa + Usuário Logado) */
+.context-bar {
     background-color: var(--verde-suave);
+    border-bottom: 2px solid var(--terracota);
+    padding: 0.55rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
     color: var(--verde-floresta);
 }
 
-.badge-inativo {
-    background-color: #ffe5e8;
-    color: var(--perigo);
+.context-bar select {
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--verde-medio);
+    background-color: #ffffff;
+    color: var(--texto-principal);
+    font-weight: 600;
+    margin-left: 0.4rem;
 }
 
-.badge-destaque {
-    background-color: var(--terracota-suave);
-    color: var(--terracota-hover);
+/* Área de Trabalho Dividida em Duas Partes Verticais */
+.workspace {
+    display: flex;
+    min-height: calc(100vh - 105px);
+}
+
+.workspace .sidebar {
+    position: static;
+    width: 240px;
+    flex-shrink: 0;
+    background-color: var(--bg-sistema);
+    border-right: 1px solid var(--borda-cor);
+    padding: 1.5rem 1rem;
+}
+
+.workspace .sidebar h2 {
+    font-size: 1.1rem;
+    color: var(--verde-floresta);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--terracota);
+}
+
+.workspace .sidebar ul {
+    list-style: none;
+}
+
+.workspace .sidebar li {
+    margin-bottom: 0.4rem;
+}
+
+.workspace .sidebar a {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--border-radius);
+    color: var(--texto-principal);
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.workspace .sidebar a:hover {
+    background-color: var(--indigo-suave);
+    color: var(--indigo-triade);
+    font-weight: 600;
+}
+
+.workspace .content-area {
+    flex: 1;
+    padding: 2rem 2.5rem;
+    background-color: var(--bg-superficie);
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+    .workspace {
+        flex-direction: column;
+    }
+    .workspace .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--borda-cor);
+    }
+    .workspace .content-area {
+        padding: 1.25rem;
+    }
 }
 
 /* ==========================================================================
-7. RESPONSIVIDADE (CELULARES E TABLETS)
+8. SEÇÕES PLANAS (SEM CARDS), INDICADORES EM LINHA E BARRA DE FILTROS
+========================================================================== */
+.main-content {
+margin-top: var(--topbar-height);
+margin-left: var(--sidebar-width);
+padding: 2rem 2.5rem;
+min-height: calc(100vh - var(--topbar-height));
+background-color: var(--bg-superficie);
+}
+.page-header {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 1rem;
+margin-bottom: 1.75rem;
+}
+.page-header h1 {
+font-size: 1.6rem;
+color: var(--verde-floresta);
+}
+.section {
+margin-bottom: 2.5rem;
+padding-bottom: 2rem;
+border-bottom: 1px solid var(--borda-cor);
+}
+.section:last-child {
+border-bottom: none;
+margin-bottom: 0;
+}
+.section-header {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 0.75rem;
+margin-bottom: 1.25rem;
+padding-bottom: 0.6rem;
+border-bottom: 2px solid var(--verde-suave);
+}
+.section-title {
+font-size: 1.18rem;
+font-weight: 700;
+color: var(--verde-floresta);
+}
+/* Faixa de Indicadores Planos (Dashboard e Relatórios sem cards) */
+.stats-row {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 1.5rem;
+padding: 1.25rem 0;
+margin-bottom: 2rem;
+border-top: 1px solid var(--borda-cor);
+border-bottom: 1px solid var(--borda-cor);
+}
+.stat-item {
+padding-left: 1rem;
+border-left: 4px solid var(--verde-medio);
+}
+.stat-item.stat-terracota {
+border-left-color: var(--terracota);
+}
+.stat-item.stat-indigo {
+border-left-color: var(--indigo-triade);
+}
+.stat-item h3 {
+font-size: 0.82rem;
+text-transform: uppercase;
+color: var(--texto-secundario);
+margin-bottom: 0.25rem;
+}
+.stat-item .stat-value {
+font-size: 1.6rem;
+font-weight: 700;
+color: var(--texto-principal);
+}
+/* Barra de Pesquisa e Filtros */
+.filter-bar {
+display: flex;
+flex-wrap: wrap;
+gap: 0.75rem;
+align-items: flex-end;
+padding: 0.75rem 0;
+margin-bottom: 1rem;
+}
+.filter-bar .form-group {
+margin-bottom: 0;
+flex: 1;
+min-width: 180px;
+}
+/* ==========================================================================
+9. TABELAS DE LISTAGEM (CRUD) E BADGES DE STATUS
+========================================================================== */
+.table-responsive {
+width: 100%;
+overflow-x: auto;
+}
+.table {
+width: 100%;
+border-collapse: collapse;
+text-align: left;
+font-size: 0.9rem;
+}
+.table thead {
+background-color: var(--verde-floresta);
+color: #ffffff;
+}
+.table th {
+padding: 0.85rem 1rem;
+font-weight: 600;
+white-space: nowrap;
+}
+.table td {
+padding: 0.8rem 1rem;
+border-bottom: 1px solid var(--borda-cor);
+vertical-align: middle;
+}
+.table tbody tr:nth-child(even) {
+background-color: #fcfdfc;
+}
+.table tbody tr:hover {
+background-color: var(--verde-suave);
+}
+.table-actions {
+display: flex;
+gap: 0.4rem;
+white-space: nowrap;
+}
+/* Badges (Status de Usuário, Sexo do Animal, Categoria de Parceiro, Vacinas) */
+.badge {
+display: inline-block;
+padding: 0.25rem 0.65rem;
+font-size: 0.76rem;
+font-weight: 700;
+border-radius: 999px;
+letter-spacing: 0.3px;
+}
+.badge-ativo,
+.badge-sucesso {
+background-color: var(--verde-suave);
+color: var(--verde-floresta);
+}
+.badge-inativo,
+.badge-perigo {
+background-color: #ffe5e8;
+color: var(--perigo);
+}
+.badge-terracota,
+.badge-destaque {
+background-color: var(--terracota-suave);
+color: var(--terracota-hover);
+}
+.badge-indigo,
+.badge-info {
+background-color: var(--indigo-suave);
+color: var(--indigo-triade);
+}
+/* ==========================================================================
+10. RESPONSIVIDADE E IMPRESSÃO DE RELATÓRIOS
 ========================================================================== */
 @media (max-width: 768px) {
-.auth-wrapper {
+.container {
 flex-direction: column;
 }
-
-.auth-brand-side {
-padding: 1.5rem;
+.left-side,
+.right-side {
+padding: 32px 20px;
 }
 .sidebar {
 width: 100%;
@@ -489,6 +665,24 @@ border-bottom: 1px solid var(--borda-cor);
 }
 .main-content {
 margin-left: 0;
-padding: 1rem;
+padding: 1.25rem;
+}
+}
+/* Regras automáticas ao imprimir ou gerar PDF de Relatórios */
+@media print {
+.topbar,
+.sidebar,
+.filter-bar,
+.form-actions,
+.table-actions,
+.btn {
+display: none !important;
+}
+.main-content {
+margin: 0 !important;
+padding: 0 !important;
+}
+.section {
+border-bottom: none !important;
 }
 }

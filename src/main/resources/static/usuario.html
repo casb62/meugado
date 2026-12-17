@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - MeuGado</title>
+    <!-- Importação do arquivo CSS externo -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- MENU GLOBAL SUPERIOR -->
+    <header>
+        <div class="top-nav">
+            <div class="logo">Meu<span>Gado</span></div>
+            <nav class="global-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./usuario.html" class="ativo">Usuários</a></li>
+                    <li><a href="./propriedade.html">Propriedades</a></li>
+                    <li><a href="./animal.html">Animais</a></li>
+                    <li><a href="./vacina.html">Vacinas</a></li>
+                    <li><a href="./parceiro.html">Parceiros</a></li>
+                    <li><a href="./relatorio.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- BARRA DE CONTEXTO -->
+        <div class="context-bar">
+            <div>
+                <label for="fazenda-ativa"><strong>Fazenda Ativa:</strong></label>
+                <select id="fazenda-ativa" name="fazenda">
+                    <option value="">Carregando...</option>
+                </select>
+            </div>
+            <div>
+                <span>Olá, Usuário</span> | <a href="/logout" class="text-link">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA DE TRABALHO DIVIDIDA EM DUAS PARTES VERTICAIS -->
+    <div class="workspace">
+
+        <!-- PARTE 1 (ESQUERDA): MENU CONTEXTUAL -->
+        <aside class="sidebar" aria-label="Menu Contextual">
+            <h2>Usuários</h2>
+            <nav>
+                <ul>
+                    <li><a href="#secao-formulario" onclick="prepararNovoCadastro()">+ Cadastrar usuário</a></li>
+                    <li><a href="#secao-pesquisa" onclick="focarPesquisa()">Pesquisar usuário</a></li>
+                    <li><a href="#secao-listagem">Listar todos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- PARTE 2 (DIREITA): ÁREA CENTRAL PARA FORMULÁRIO E TABELA (SEM CARDS) -->
+        <main class="content-area">
+
+            <!-- Alertas de Feedback -->
+            <div id="alerta-sucesso" class="alert alert-success" style="display: none;"></div>
+            <div id="alerta-erro" class="alert alert-danger" style="display: none;"></div>
+
+            <!-- SEÇÃO 1: CADASTRO E EDIÇÃO NA TELA CENTRAL -->
+            <section class="section" id="secao-formulario">
+                <div class="section-header">
+                    <h2 class="section-title" id="titulo-form">Cadastrar Novo Usuário</h2>
+                </div>
+
+                <form id="form-usuario">
+                    <input type="hidden" id="usuario-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" class="form-control" maxlength="100" required placeholder="Ex: Cássio A S Baptistussi">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fone">Telefone *</label>
+                            <input type="text" id="fone" class="form-control" maxlength="13" required placeholder="Ex: 17-920008487">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cpf">CPF *</label>
+                            <input type="text" id="cpf" class="form-control" maxlength="14" required placeholder="000.000.000-00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" class="form-control" maxlength="120" required placeholder="usuario@meugado.com.br">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senha" id="label-senha">Senha *</label>
+                            <input type="password" id="senha" class="form-control" required placeholder="Digite a senha">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="perfil">Perfil *</label>
+                            <select id="perfil" class="form-control" required>
+                                <option value="ADMIN">Admin</option>
+                                <option value="VETERINARIO">Veterinário</option>
+                                <option value="OPERADOR" selected>Operador</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ativo">Ativo *</label>
+                            <select id="ativo" class="form-control" required>
+                                <option value="true" selected>Ativo</option>
+                                <option value="false">Inativo</option>
+                            </select>
+                        </div>
+
+                        </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prepararNovoCadastro()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SEÇÃO 2: LISTA DE USUÁRIOS CADASTRADOS -->
+            <section class="section" id="secao-listagem">
+                <div class="section-header" id="secao-pesquisa">
+                    <h2 class="section-title">Usuários Cadastrados</h2>
+                </div>
+
+                <!-- Barra de Pesquisa -->
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-busca">Pesquisar usuário (Nome, CPF ou E-mail)</label>
+                        <input type="text" id="filtro-busca" class="form-control" placeholder="Digite para pesquisar...">
+                    </div>
+                    <div class="form-group" style="max-width: 200px;">
+                        <label for="filtro-status">Filtrar por Status</label>
+                        <select id="filtro-status" class="form-control">
+                            <option value="TODOS">Todos</option>
+                            <option value="ATIVO">Ativos</option>
+                            <option value="INATIVO">Inativos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nome</th>
+                                <th>Fone</th>
+                                <th>CPF</th>
+                                <th>Email</th>
+                                <th>Perfil</th>
+                                <th>Ativo</th>
+                                <th>Data do Cadastro</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-usuarios">
+                            <tr>
+                                <td colspan="9" style="text-align: center;">Carregando usuários...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/usuario.js"></script>
+</body>
+</html>
