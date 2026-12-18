@@ -686,3 +686,87 @@ padding: 0 !important;
 border-bottom: none !important;
 }
 }
+
+/* ==========================================================================
+   11 - BANNER DE PUBLICIDADE NO TOPO
+   ========================================================================== */
+.ad-banner {
+    background-color: var(--terracota-suave);
+    border-bottom: 2px solid var(--terracota);
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+}
+
+.ad-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 260px;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.ad-fade {
+    opacity: 0.2;
+}
+
+.ad-image {
+    width: 110px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--terracota);
+    flex-shrink: 0;
+}
+
+.ad-text {
+    font-size: 0.9rem;
+    color: var(--texto-principal);
+    line-height: 1.4;
+}
+
+.ad-text .badge {
+    margin-right: 0.4rem;
+    vertical-align: middle;
+}
+
+.ad-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ad-close {
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    padding: 0 0.3rem;
+}
+
+.ad-close:hover {
+    color: var(--perigo);
+}
+
+@media (max-width: 768px) {
+    .ad-banner {
+        padding: 0.75rem 1rem;
+    }
+    .ad-image {
+        width: 80px;
+        height: 48px;
+    }
+}
+
+@media print {
+    .ad-banner {
+        display: none !important;
+    }
+}

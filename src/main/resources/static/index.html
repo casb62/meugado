@@ -10,6 +10,25 @@
 </head>
 
 <body>
+	
+	<!-- CARROSSEL DE PUBLICIDADE E OFERTAS NO TOPO -->
+	<div class="ad-banner" id="banner-publicidade">
+	    <div class="ad-content">
+	        <img id="ad-img" src="./images/Suplemento equino.webp" alt="Imagem do Destaque" class="ad-image">
+	        <div class="ad-text">
+	            <span id="ad-badge" class="badge badge-terracota">Patrocinado</span>
+	            <strong id="ad-titulo">Nutrição Animal e Suplementos Agro:</strong>
+	            <span id="ad-descricao">Aumente o ganho de peso do seu rebanho na seca com condições especiais.</span>
+	        </div>
+	    </div>
+
+	    <div class="ad-actions">
+	        <button type="button" class="btn btn-outline btn-sm" onclick="mudarSlide(-1)" title="Anterior">&#10094;</button>
+	        <button type="button" class="btn btn-outline btn-sm" onclick="mudarSlide(1)" title="Próximo">&#10095;</button>
+	        <a id="ad-link" href=""https://exemplo.com" target="_blank" rel="noopener noreferrer" class="btn btn-info btn-sm">Saiba mais</a>
+	        <button type="button" class="ad-close" onclick="document.getElementById('banner-publicidade').style.display='none'" title="Fechar">&times;</button>
+	    </div>
+	</div>
 
 	<!-- MENU GLOBAL SUPERIOR -->
 	<header>
@@ -136,7 +155,7 @@
 
 		</main>
 	</div>
-
+	<script src="./js/carrossel.js"></script>
 	<script src="./js/index.js"></script>
 </body>
 
