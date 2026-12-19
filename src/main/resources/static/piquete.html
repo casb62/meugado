@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastos e Piquetes - MeuGado</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- MENU GLOBAL SUPERIOR -->
+    <header>
+        <div class="top-nav">
+            <div class="logo">Meu<span>Gado</span></div>
+            <nav class="global-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./usuario.html">Usuários</a></li>
+                    <li><a href="./propriedade.html" class="ativo">Propriedades</a></li>
+                    <li><a href="./animal.html">Animais</a></li>
+                    <li><a href="./vacina.html">Vacinas</a></li>
+                    <li><a href="./parceiro.html">Parceiros</a></li>
+                    <li><a href="./relatorio.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- BARRA DE CONTEXTO -->
+        <div class="context-bar">
+            <div>
+                <label for="fazenda-ativa"><strong>Fazenda Ativa:</strong></label>
+                <select id="fazenda-ativa" name="fazenda">
+                    <option value="">Carregando...</option>
+                </select>
+            </div>
+            <div>
+                <span>Olá, Usuário</span> | <a href="/logout" class="text-link">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA DE TRABALHO DIVIDIDA EM DUAS PARTES VERTICAIS -->
+    <div class="workspace">
+
+        <!-- PARTE 1 (ESQUERDA): MENU CONTEXTUAL -->
+        <aside class="sidebar" aria-label="Menu Contextual">
+            <h2>Propriedades</h2>
+            <nav>
+                <ul>
+                    <li><a href="./propriedade.html">Gerenciar Propriedades</a></li>
+                    <li><a href="#secao-formulario" onclick="prepararNovoCadastro()">+ Cadastrar piquete</a></li>
+                    <li><a href="#secao-pesquisa" onclick="focarPesquisa()">Pesquisar piquete</a></li>
+                    <li><a href="#secao-listagem" class="ativo">Pastos e Piquetes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- PARTE 2 (DIREITA): ÁREA CENTRAL SEM CARDS -->
+        <main class="content-area">
+
+            <!-- Alertas de Feedback -->
+            <div id="alerta-sucesso" class="alert alert-success" style="display: none;"></div>
+            <div id="alerta-erro" class="alert alert-danger" style="display: none;"></div>
+
+            <!-- RESUMO DE ÁREA DA FAZENDA ATIVA -->
+            <section class="section" id="secao-resumo">
+                <div class="section-header">
+                    <h2 class="section-title">Resumo de Área — <span id="nome-fazenda-resumo">Fazenda Selecionada</span></h2>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Área Total da Fazenda</h3>
+                        <div class="stat-value" id="stat-area-total">0,00 ha</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Área em Piquetes</h3>
+                        <div class="stat-value" id="stat-area-usada">0,00 ha</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Área Livre / Não Dividida</h3>
+                        <div class="stat-value" id="stat-area-livre">0,00 ha</div>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Total de Piquetes</h3>
+                        <div class="stat-value" id="stat-qtd-piquetes">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 1: CADASTRO E EDIÇÃO NA TELA CENTRAL -->
+            <section class="section" id="secao-formulario">
+                <div class="section-header">
+                    <h2 class="section-title" id="titulo-form">Cadastrar Novo Piquete</h2>
+                </div>
+
+                <form id="form-piquete">
+                    <input type="hidden" id="piquete-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Nome / Número do Piquete *</label>
+                            <input type="text" id="nome" class="form-control" maxlength="60" required placeholder="Ex: Piquete 01 - Fundo">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="areaHa">Área do Piquete (ha) *</label>
+                            <input type="number" id="areaHa" class="form-control" step="0.01" min="0.01" required placeholder="Ex: 12.50">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipoCapim">Tipo de Capim / Forrageira</label>
+                            <input type="text" id="tipoCapim" class="form-control" maxlength="60" placeholder="Ex: Braquiária Marandu, Mombaça">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="capacidadeUa">Capacidade Máxima (UA)</label>
+                            <input type="number" id="capacidadeUa" class="form-control" step="0.01" min="0.01" placeholder="Ex: 25.00 (Opcional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Status Atual *</label>
+                            <select id="status" class="form-control" required>
+                                <option value="DISPONIVEL" selected>Disponível</option>
+                                <option value="EM_USO">Em Uso</option>
+                                <option value="DESCANSO">Em Descanso</option>
+                                <option value="MANUTENCAO">Em Manutenção</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dataInicioOcupacao">Início da Ocupação Atual</label>
+                            <input type="date" id="dataInicioOcupacao" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prepararNovoCadastro()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SEÇÃO 2: LISTA DE PIQUETES CADASTRADOS -->
+            <section class="section" id="secao-listagem">
+                <div class="section-header" id="secao-pesquisa">
+                    <h2 class="section-title">Pastos e Piquetes Cadastrados</h2>
+                </div>
+
+                <!-- Barra de Pesquisa -->
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-busca">Pesquisar piquete (Nome ou Capim)</label>
+                        <input type="text" id="filtro-busca" class="form-control" placeholder="Digite para pesquisar...">
+                    </div>
+                    <div class="form-group" style="max-width: 200px;">
+                        <label for="filtro-status">Filtrar por Status</label>
+                        <select id="filtro-status" class="form-control">
+                            <option value="TODOS">Todos</option>
+                            <option value="DISPONIVEL">Disponível</option>
+                            <option value="EM_USO">Em Uso</option>
+                            <option value="DESCANSO">Em Descanso</option>
+                            <option value="MANUTENCAO">Em Manutenção</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nome do Piquete</th>
+                                <th>Área (ha)</th>
+                                <th>Tipo de Capim</th>
+                                <th>Capacidade (UA)</th>
+                                <th>Status</th>
+                                <th>Início Ocupação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-piquetes">
+                            <tr>
+                                <td colspan="8" style="text-align: center;">Carregando piquetes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/piquete.js"></script>
+</body>
+</html>
