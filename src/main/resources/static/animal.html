@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animais - MeuGado</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- MENU GLOBAL SUPERIOR -->
+    <header>
+        <div class="top-nav">
+            <div class="logo">Meu<span>Gado</span></div>
+            <nav class="global-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./usuario.html">Usuários</a></li>
+                    <li><a href="./propriedade.html">Propriedades</a></li>
+                    <li><a href="./animal.html" class="ativo">Animais</a></li>
+                    <li><a href="./vacina.html">Vacinas</a></li>
+                    <li><a href="./parceiro.html">Parceiros</a></li>
+                    <li><a href="./relatorio.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- BARRA DE CONTEXTO -->
+        <div class="context-bar">
+            <div>
+                <label for="fazenda-ativa"><strong>Fazenda Ativa:</strong></label>
+                <select id="fazenda-ativa" name="fazenda">
+                    <option value="">Carregando...</option>
+                </select>
+            </div>
+            <div>
+                <span>Olá, Usuário</span> | <a href="/logout" class="text-link">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA DE TRABALHO DIVIDIDA EM DUAS PARTES VERTICAIS -->
+    <div class="workspace">
+
+        <!-- PARTE 1 (ESQUERDA): MENU CONTEXTUAL -->
+        <aside class="sidebar" aria-label="Menu Contextual">
+            <h2>Animais</h2>
+            <nav>
+                <ul>
+                    <li><a href="#secao-formulario" onclick="prepararNovoCadastro()">+ Cadastrar animal</a></li>
+                    <li><a href="#secao-pesquisa" onclick="focarPesquisa()">Pesquisar rebanho</a></li>
+                    <li><a href="#secao-listagem" class="ativo">Listar rebanho</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- PARTE 2 (DIREITA): ÁREA CENTRAL SEM CARDS -->
+        <main class="content-area">
+
+            <!-- Alertas de Feedback -->
+            <div id="alerta-sucesso" class="alert alert-success" style="display: none;"></div>
+            <div id="alerta-erro" class="alert alert-danger" style="display: none;"></div>
+
+            <!-- RESUMO DO REBANHO NA FAZENDA -->
+            <section class="section" id="secao-resumo">
+                <div class="section-header">
+                    <h2 class="section-title">Resumo do Rebanho</h2>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Animais Ativos</h3>
+                        <div class="stat-value" id="stat-ativos">0</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Machos / Fêmeas</h3>
+                        <div class="stat-value" id="stat-sexo">0 M / 0 F</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Peso Médio Atual</h3>
+                        <div class="stat-value" id="stat-peso-medio">0,00 kg</div>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Baixas (Vendidos / Mortos)</h3>
+                        <div class="stat-value" id="stat-baixas">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 1: CADASTRO E EDIÇÃO DE ANIMAL -->
+            <section class="section" id="secao-formulario">
+                <div class="section-header">
+                    <h2 class="section-title" id="titulo-form">Cadastrar Novo Animal</h2>
+                </div>
+
+                <form id="form-animal">
+                    <input type="hidden" id="animal-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="brinco">Número do Brinco *</label>
+                            <input type="text" id="brinco" class="form-control" maxlength="30" required placeholder="Ex: 00142">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="apelido">Apelido / Nome</label>
+                            <input type="text" id="apelido" class="form-control" maxlength="60" placeholder="Ex: Mimosa (Opcional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="raca">Raça *</label>
+                            <input type="text" id="raca" class="form-control" maxlength="50" required placeholder="Ex: Nelore, Angus, Girolando">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sexo">Sexo *</label>
+                            <select id="sexo" class="form-control" required>
+                                <option value="F">Fêmea (F)</option>
+                                <option value="M">Macho (M)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dataNascimento">Data de Nascimento *</label>
+                            <input type="date" id="dataNascimento" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pesoAtualKg">Peso Atual (kg)</label>
+                            <input type="number" id="pesoAtualKg" class="form-control" step="0.01" min="0.01" placeholder="Ex: 185.50">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="piqueteId">Piquete Atual</label>
+                            <select id="piqueteId" class="form-control">
+                                <option value="">Sem piquete definido</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipoOrigem">Origem do Animal *</label>
+                            <select id="tipoOrigem" class="form-control" required onchange="alternarCamposOrigem()">
+                                <option value="NASCIMENTO" selected>Nascimento na Fazenda</option>
+                                <option value="COMPRA">Compra Externa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO CONDICIONAL: NASCIMENTO -->
+                    <div id="bloco-nascimento" class="form-grid" style="margin-top: 0.5rem;">
+                        <div class="form-group">
+                            <label for="maeId">Mãe (Brinco do Rebanho)</label>
+                            <select id="maeId" class="form-control">
+                                <option value="">Não informada</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paiId">Pai (Brinco do Rebanho)</label>
+                            <select id="paiId" class="form-control">
+                                <option value="">Não informado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO CONDICIONAL: COMPRA -->
+                    <div id="bloco-compra" class="form-grid" style="display: none; margin-top: 0.5rem;">
+                        <div class="form-group">
+                            <label for="fornecedorId">Fornecedor / Vendedor</label>
+                            <select id="fornecedorId" class="form-control">
+                                <option value="">Selecione um fornecedor (Opcional)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dataCompra">Data da Compra</label>
+                            <input type="date" id="dataCompra" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valorCompra">Valor de Compra (R$)</label>
+                            <input type="number" id="valorCompra" class="form-control" step="0.01" min="0" placeholder="Ex: 2450.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gtaEntrada">Nº GTA / Nota Entrada</label>
+                            <input type="text" id="gtaEntrada" class="form-control" maxlength="40" placeholder="Ex: GTA-123456">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prepararNovoCadastro()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar Animal</button>
+                    </div>
+                </form>
+            </section>
+
+                        <!-- SEÇÃO CONDICIONAL: DAR BAIXA (VENDA OU MORTE) -->
+            <section class="section" id="secao-baixa" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title" id="titulo-baixa">Registrar Baixa de Animal</h2>
+                </div>
+
+                <form id="form-baixa">
+                    <input type="hidden" id="baixa-animal-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="baixa-status">Motivo da Baixa *</label>
+                            <select id="baixa-status" class="form-control" required onchange="alternarCamposBaixa()">
+                                <option value="VENDIDO">Venda</option>
+                                <option value="MORTO">Morte / Óbito</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="baixa-data">Data da Baixa *</label>
+                            <input type="date" id="baixa-data" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO CONDICIONAL: VENDA -->
+                    <div id="bloco-baixa-venda" class="form-grid" style="margin-top: 0.5rem;">
+                        <div class="form-group">
+                            <label for="baixa-clienteId">Cliente / Comprador</label>
+                            <select id="baixa-clienteId" class="form-control">
+                                <option value="">Selecione um cliente (Opcional)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="baixa-pesoSaida">Peso de Saída (kg)</label>
+                            <input type="number" id="baixa-pesoSaida" class="form-control" step="0.01" min="0.01" placeholder="Ex: 480.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="baixa-valorVenda">Valor da Venda (R$)</label>
+                            <input type="number" id="baixa-valorVenda" class="form-control" step="0.01" min="0" placeholder="Ex: 4200.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="baixa-gtaSaida">Nº GTA de Saída</label>
+                            <input type="text" id="baixa-gtaSaida" class="form-control" maxlength="40" placeholder="Ex: GTA-987654">
+                        </div>
+                    </div>
+
+                    <!-- BLOCO CONDICIONAL: MORTE -->
+                    <div id="bloco-baixa-morte" class="form-grid" style="display: none; margin-top: 0.5rem;">
+                        <div class="form-group">
+                            <label for="baixa-causaMorte">Causa da Morte</label>
+                            <input type="text" id="baixa-causaMorte" class="form-control" maxlength="100" placeholder="Ex: Doença, Acidente, Parto">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 0.5rem;">
+                        <label for="baixa-observacoes">Observações</label>
+                        <input type="text" id="baixa-observacoes" class="form-control" placeholder="Observações adicionais sobre a baixa (Opcional)">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="fecharSecaoBaixa()">Cancelar Baixa</button>
+                        <button type="submit" class="btn btn-danger">Confirmar Baixa</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SEÇÃO 2: LISTA DO REBANHO DA FAZENDA -->
+            <section class="section" id="secao-listagem">
+                <div class="section-header" id="secao-pesquisa">
+                    <h2 class="section-title">Rebanho da Fazenda</h2>
+                </div>
+
+                <!-- Barra de Pesquisa e Filtros -->
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-busca">Pesquisar (Brinco, Apelido ou Raça)</label>
+                        <input type="text" id="filtro-busca" class="form-control" placeholder="Digite para pesquisar...">
+                    </div>
+
+                    <div class="form-group" style="max-width: 160px;">
+                        <label for="filtro-sexo">Sexo</label>
+                        <select id="filtro-sexo" class="form-control">
+                            <option value="TODOS">Todos</option>
+                            <option value="F">Fêmeas</option>
+                            <option value="M">Machos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="max-width: 180px;">
+                        <label for="filtro-status">Status</label>
+                        <select id="filtro-status" class="form-control">
+                            <option value="ATIVO" selected>Somente Ativos</option>
+                            <option value="TODOS">Todos</option>
+                            <option value="VENDIDO">Vendidos</option>
+                            <option value="MORTO">Mortos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Brinco</th>
+                                <th>Apelido</th>
+                                <th>Raça</th>
+                                <th>Sexo</th>
+                                <th>Nascimento</th>
+                                <th>Piquete</th>
+                                <th>Peso Atual</th>
+                                <th>Origem</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-animais">
+                            <tr>
+                                <td colspan="10" style="text-align: center;">Carregando rebanho...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/animal.js"></script>
+</body>
+</html>
