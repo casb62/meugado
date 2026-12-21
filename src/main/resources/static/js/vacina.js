@@ -262,162 +262,192 @@ function renderizarTabelaVacinas() {
             <td>${v.laboratorio || '-'}</td>
             <td>${v.doencaAlvo || '-'}</td>
             <td>${badgeObrig}</td>
+            <td>${v.numeroLote}</td>
+            <td>${valFmt}</td>
+            <td>${badgeEstoque}</td>
+            <td>${v.carenciaAbateDias} d / ${v.intervaloReforcoDias} d</td>
+            <td class="table-actions">
+                <button type="button" class="btn btn-info btn-sm" onclick="selecionarParaAplicar(${v.id})">Aplicar</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editarVacina(${v.id})">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="excluirVacina(${v.id}, '${v.nome.replace(/'/g, "\\'")}')">Excluir</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
 
-            ${v.numeroLote}
-${valFmt}
-${badgeEstoque}
-\({v.carenciaAbateDias} d / \){v.intervaloReforcoDias} d
-`;
-tbody.appendChild(tr);
-});
-}
 function renderizarTabelaAplicacoes(aplicacoes) {
-const tbody = document.getElementById('tabela-aplicacoes');
-if (!tbody) return;
-tbody.innerHTML = '';
-if (aplicacoes.length === 0) {
-tbody.innerHTML = 'Nenhuma aplicação registrada nesta fazenda.';
-return;
+    const tbody = document.getElementById('tabela-aplicacoes');
+    if (!tbody) return;
+
+    tbody.innerHTML = '';
+
+    if (aplicacoes.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Nenhuma aplicação registrada nesta fazenda.</td></tr>';
+        return;
+    }
+
+    aplicacoes.forEach(a => {
+        const dataAplicFmt = a.dataAplicacao ? new Date(a.dataAplicacao + 'T00:00:00').toLocaleDateString('pt-BR') : '-';
+        const reforcoFmt = a.dataProximoReforco ? new Date(a.dataProximoReforco + 'T00:00:00').toLocaleDateString('pt-BR') : 'Dose única';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${dataAplicFmt}</td>
+            <td><strong>${a.animalBrinco}</strong></td>
+            <td>${a.vacinaNome}</td>
+            <td>${a.numeroLote}</td>
+            <td>${reforcoFmt}</td>
+            <td>${a.veterinarioResponsavel || '-'}</td>
+            <td>${a.observacoes || '-'}</td>
+        `;
+        tbody.appendChild(tr);
+    });
 }
-aplicacoes.forEach(a => {
-const dataAplicFmt = a.dataAplicacao ? new Date(a.dataAplicacao + 'T00:00:00').toLocaleDateString('pt-BR') : '-';
-const reforcoFmt = a.dataProximoReforco ? new Date(a.dataProximoReforco + 'T00:00:00').toLocaleDateString('pt-BR') : 'Dose única';
-const tr = document.createElement('tr');
-tr.innerHTML = `
-${dataAplicFmt}
-${a.animalBrinco}
-${a.vacinaNome}
-${a.numeroLote}
-${reforcoFmt}
-${a.veterinarioResponsavel || '-'}
-${a.observacoes || '-'}
-`;
-tbody.appendChild(tr);
-});
-}
+
 async function salvarVacina(e) {
-e.preventDefault();
-const fazendaId = document.getElementById('fazenda-ativa').value;
-if (!fazendaId) {
-exibirMensagem('erro', 'Selecione uma fazenda ativa no topo antes de salvar.');
-return;
+    e.preventDefault();
+
+    const fazendaId = document.getElementById('fazenda-ativa').value;
+    if (!fazendaId) {
+        exibirMensagem('erro', 'Selecione uma fazenda ativa no topo antes de salvar.');
+        return;
+    }
+
+    const id = document.getElementById('vacina-id').value;
+    const btnSalvar = document.getElementById('btn-salvar-vacina');
+
+    const payload = {
+        fazendaId: Number(fazendaId),
+        fornecedorId: document.getElementById('fornecedorId').value ? Number(document.getElementById('fornecedorId').value) : null,
+        nome: document.getElementById('nome').value.trim(),
+        laboratorio: document.getElementById('laboratorio').value.trim() || null,
+        doencaAlvo: document.getElementById('doencaAlvo').value.trim() || null,
+        obrigatoria: document.getElementById('obrigatoria').value === 'true',
+        numeroLote: document.getElementById('numeroLote').value.trim(),
+        dataValidade: document.getElementById('dataValidade').value,
+        dosesEstoque: Number(document.getElementById('dosesEstoque').value),
+        carenciaAbateDias: Number(document.getElementById('carenciaAbateDias').value || 0),
+        intervaloReforcoDias: Number(document.getElementById('intervaloReforcoDias').value || 0)
+    };
+
+    const metodo = id ? 'PUT' : 'POST';
+    const url = id ? `${API_VACINAS}/${id}` : API_VACINAS;
+
+    try {
+        if (btnSalvar) {
+            btnSalvar.disabled = true;
+            btnSalvar.textContent = 'Salvando...';
+        }
+
+        const response = await fetch(url, {
+            method: metodo,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+            exibirMensagem('sucesso', id ? 'Vacina atualizada com sucesso!' : 'Vacina cadastrada com sucesso!');
+            prepararNovaVacina();
+            await carregarVacinas();
+        } else {
+            const erro = await response.text();
+            exibirMensagem('erro', erro || 'Erro ao salvar vacina.');
+        }
+    } catch {
+        exibirMensagem('erro', 'Falha de comunicação com o servidor.');
+    } finally {
+        if (btnSalvar) {
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = id ? 'Atualizar Vacina' : 'Salvar Vacina';
+        }
+    }
 }
-const id = document.getElementById('vacina-id').value;
-const btnSalvar = document.getElementById('btn-salvar-vacina');
-const payload = {
-fazendaId: Number(fazendaId),
-fornecedorId: document.getElementById('fornecedorId').value ? Number(document.getElementById('fornecedorId').value) : null,
-nome: document.getElementById('nome').value.trim(),
-laboratorio: document.getElementById('laboratorio').value.trim() || null,
-doencaAlvo: document.getElementById('doencaAlvo').value.trim() || null,
-obrigatoria: document.getElementById('obrigatoria').value === 'true',
-numeroLote: document.getElementById('numeroLote').value.trim(),
-dataValidade: document.getElementById('dataValidade').value,
-dosesEstoque: Number(document.getElementById('dosesEstoque').value),
-carenciaAbateDias: Number(document.getElementById('carenciaAbateDias').value || 0),
-intervaloReforcoDias: Number(document.getElementById('intervaloReforcoDias').value || 0)
-};
-const metodo = id ? 'PUT' : 'POST';
-const url = id ? ${API_VACINAS}/${id} : API_VACINAS;
-try {
-if (btnSalvar) {
-btnSalvar.disabled = true;
-btnSalvar.textContent = 'Salvando...';
-}
-const response = await fetch(url, {
-method: metodo,
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify(payload)
-});
-if (response.ok) {
-exibirMensagem('sucesso', id ? 'Vacina atualizada com sucesso!' : 'Vacina cadastrada com sucesso!');
-prepararNovaVacina();
-await carregarVacinas();
-} else {
-const erro = await response.text();
-exibirMensagem('erro', erro || 'Erro ao salvar vacina.');
-}
-} catch {
-exibirMensagem('erro', 'Falha de comunicação com o servidor.');
-} finally {
-if (btnSalvar) {
-btnSalvar.disabled = false;
-btnSalvar.textContent = id ? 'Atualizar Vacina' : 'Salvar Vacina';
-}
-}
-}
+
 async function editarVacina(id) {
-try {
-const response = await fetch(${API_VACINAS}/${id});
-if (!response.ok) throw new Error('Vacina não encontrada.');
-const v = await response.json();
-document.getElementById('vacina-id').value = v.id;
-document.getElementById('nome').value = v.nome;
-document.getElementById('laboratorio').value = v.laboratorio || '';
-document.getElementById('doencaAlvo').value = v.doencaAlvo || '';
-document.getElementById('obrigatoria').value = String(v.obrigatoria);
-document.getElementById('numeroLote').value = v.numeroLote;
-document.getElementById('dataValidade').value = v.dataValidade;
-document.getElementById('dosesEstoque').value = v.dosesEstoque;
-document.getElementById('carenciaAbateDias').value = v.carenciaAbateDias;
-document.getElementById('intervaloReforcoDias').value = v.intervaloReforcoDias;
-document.getElementById('fornecedorId').value = v.fornecedorId || '';
-const tituloForm = document.getElementById('titulo-form-vacina');
-if (tituloForm) tituloForm.textContent = Editando Vacina — ${v.nome};
-const btnSalvar = document.getElementById('btn-salvar-vacina');
-if (btnSalvar) btnSalvar.textContent = 'Atualizar Vacina';
-document.getElementById('secao-formulario')?.scrollIntoView({ behavior: 'smooth' });
-} catch (error) {
-exibirMensagem('erro', error.message);
+    try {
+        const response = await fetch(`${API_VACINAS}/${id}`);
+        if (!response.ok) throw new Error('Vacina não encontrada.');
+
+        const v = await response.json();
+        document.getElementById('vacina-id').value = v.id;
+        document.getElementById('nome').value = v.nome;
+        document.getElementById('laboratorio').value = v.laboratorio || '';
+        document.getElementById('doencaAlvo').value = v.doencaAlvo || '';
+        document.getElementById('obrigatoria').value = String(v.obrigatoria);
+        document.getElementById('numeroLote').value = v.numeroLote;
+        document.getElementById('dataValidade').value = v.dataValidade;
+        document.getElementById('dosesEstoque').value = v.dosesEstoque;
+        document.getElementById('carenciaAbateDias').value = v.carenciaAbateDias;
+        document.getElementById('intervaloReforcoDias').value = v.intervaloReforcoDias;
+        document.getElementById('fornecedorId').value = v.fornecedorId || '';
+
+        const tituloForm = document.getElementById('titulo-form-vacina');
+        if (tituloForm) tituloForm.textContent = `Editando Vacina — ${v.nome}`;
+
+        const btnSalvar = document.getElementById('btn-salvar-vacina');
+        if (btnSalvar) btnSalvar.textContent = 'Atualizar Vacina';
+
+        document.getElementById('secao-formulario')?.scrollIntoView({ behavior: 'smooth' });
+    } catch (error) {
+        exibirMensagem('erro', error.message);
+    }
 }
-}
+
 async function excluirVacina(id, nome) {
-if (!confirm(Deseja realmente excluir a vacina "${nome}"?)) return;
-try {
-const response = await fetch(${API_VACINAS}/${id}, { method: 'DELETE' });
-if (response.ok) {
-exibirMensagem('sucesso', 'Vacina excluída com sucesso!');
-await carregarVacinas();
-} else {
-const erro = await response.text();
-exibirMensagem('erro', erro || 'Não foi possível excluir esta vacina.');
+    if (!confirm(`Deseja realmente excluir a vacina "${nome}"?`)) return;
+
+    try {
+        const response = await fetch(`${API_VACINAS}/${id}`, { method: 'DELETE' });
+        if (response.ok) {
+            exibirMensagem('sucesso', 'Vacina excluída com sucesso!');
+            await carregarVacinas();
+        } else {
+            const erro = await response.text();
+            exibirMensagem('erro', erro || 'Não foi possível excluir esta vacina.');
+        }
+    } catch {
+        exibirMensagem('erro', 'Falha de comunicação com o servidor.');
+    }
 }
-} catch {
-exibirMensagem('erro', 'Falha de comunicação com o servidor.');
-}
-}
+
 function selecionarParaAplicar(vacinaId) {
-const selectVacina = document.getElementById('aplicacao-vacinaId');
-if (selectVacina) {
-selectVacina.value = String(vacinaId);
-document.getElementById('secao-aplicacao')?.scrollIntoView({ behavior: 'smooth' });
+    const selectVacina = document.getElementById('aplicacao-vacinaId');
+    if (selectVacina) {
+        selectVacina.value = String(vacinaId);
+        document.getElementById('secao-aplicacao')?.scrollIntoView({ behavior: 'smooth' });
+    }
 }
-}
+
 async function registrarAplicacao(e) {
-e.preventDefault();
-const payload = {
-animalId: Number(document.getElementById('aplicacao-animalId').value),
-vacinaId: Number(document.getElementById('aplicacao-vacinaId').value),
-dataAplicacao: document.getElementById('aplicacao-data').value,
-veterinarioResponsavel: document.getElementById('aplicacao-veterinario').value.trim() || null,
-observacoes: document.getElementById('aplicacao-observacoes').value.trim() || null
-};
-try {
-const response = await fetch(API_APLICACOES, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify(payload)
-});
-if (response.ok) {
-exibirMensagem('sucesso', 'Aplicação registrada e estoque atualizado com sucesso!');
-document.getElementById('form-aplicacao').reset();
-await carregarDadosFazenda();
-} else {
-const erro = await response.text();
-exibirMensagem('erro', erro || 'Erro ao registrar aplicação.');
-}
-} catch {
-exibirMensagem('erro', 'Falha de comunicação com o servidor.');
+    e.preventDefault();
+
+    const payload = {
+        animalId: Number(document.getElementById('aplicacao-animalId').value),
+        vacinaId: Number(document.getElementById('aplicacao-vacinaId').value),
+        dataAplicacao: document.getElementById('aplicacao-data').value,
+        veterinarioResponsavel: document.getElementById('aplicacao-veterinario').value.trim() || null,
+        observacoes: document.getElementById('aplicacao-observacoes').value.trim() || null
+    };
+
+    try {
+        const response = await fetch(API_APLICACOES, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+            exibirMensagem('sucesso', 'Aplicação registrada e estoque atualizado com sucesso!');
+            document.getElementById('form-aplicacao').reset();
+            await carregarDadosFazenda();
+        } else {
+            const erro = await response.text();
+            exibirMensagem('erro', erro || 'Erro ao registrar aplicação.');
+        }
+    } catch {
+
+        exibirMensagem('erro', 'Falha de comunicação com o servidor.');
 }
 }
 function prepararNovaVacina() {
