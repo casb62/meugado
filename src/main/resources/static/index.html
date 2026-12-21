@@ -81,7 +81,7 @@
 		<!-- PARTE 2 (DIREITA): ÁREA CENTRAL SEM CARDS -->
 		<main class="content-area">
 
-			<!-- SEÇÃO 1: INDICADORES RÁPIDOS EM LINHA (SEM CARDS) -->
+						<!-- SEÇÃO 1: INDICADORES RÁPIDOS EM LINHA (SEM CARDS) -->
 			<section class="section" id="resumo" aria-labelledby="titulo-kpis">
 				<div class="section-header">
 					<h1 class="section-title" id="titulo-kpis">Resumo da Fazenda</h1>
@@ -90,19 +90,19 @@
 				<div class="stats-row">
 					<div class="stat-item">
 						<h3>Rebanho Ativo</h3>
-						<div class="stat-value">320 cabeças</div>
+						<div class="stat-value" id="dash-rebanho">0 cabeças</div>
 					</div>
 					<div class="stat-item stat-terracota">
 						<h3>Taxa de Lotação</h3>
-						<div class="stat-value">1,8 UA / ha</div>
+						<div class="stat-value" id="dash-lotacao">0,00 UA / ha</div>
 					</div>
 					<div class="stat-item stat-indigo">
-						<h3>Vacinas Pendentes</h3>
-						<div class="stat-value">25 doses</div>
+						<h3>Vacinas em Estoque</h3>
+						<div class="stat-value" id="dash-vacinas">0 doses</div>
 					</div>
 					<div class="stat-item">
 						<h3>Pastos em Uso</h3>
-						<div class="stat-value">8 de 12 piquetes</div>
+						<div class="stat-value" id="dash-pastos">0 de 0 piquetes</div>
 					</div>
 				</div>
 			</section>
@@ -123,36 +123,14 @@
 								<th>Ação</th>
 							</tr>
 						</thead>
-						<tbody>
+						<tbody id="dash-alertas">
 							<tr>
-								<td><span class="badge badge-perigo">Alta</span></td>
-								<td>Lote 03: 2ª dose de Aftosa</td>
-								<td>Vence em 3 dias</td>
-								<td class="table-actions">
-									<a href="./vacina.html" class="btn btn-outline btn-sm">Abrir</a>
-								</td>
-							</tr>
-							<tr>
-								<td><span class="badge badge-terracota">Média</span></td>
-								<td>Piquete 04: 45 dias de ocupação contínua</td>
-								<td>Sugestão de troca</td>
-								<td class="table-actions">
-									<a href="./propriedade.html" class="btn btn-outline btn-sm">Abrir</a>
-								</td>
-							</tr>
-							<tr>
-								<td><span class="badge badge-indigo">Alerta</span></td>
-								<td>Estoque baixo: Vacina Clostridiose (10 doses)</td>
-								<td>Repor estoque</td>
-								<td class="table-actions">
-									<a href="./vacina.html" class="btn btn-outline btn-sm">Abrir</a>
-								</td>
+								<td colspan="4" style="text-align: center;">Analisando indicadores da fazenda...</td>
 							</tr>
 						</tbody>
 					</table>
 				</div>
 			</section>
-
 		</main>
 	</div>
 
