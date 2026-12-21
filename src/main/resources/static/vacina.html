@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacinas e Sanidade - MeuGado</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-nav">
+            <div class="logo">Meu<span>Gado</span></div>
+            <nav class="global-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./usuario.html">Usuários</a></li>
+                    <li><a href="./propriedade.html">Propriedades</a></li>
+                    <li><a href="./animal.html">Animais</a></li>
+                    <li><a href="./vacina.html" class="ativo">Vacinas</a></li>
+                    <li><a href="./parceiro.html">Parceiros</a></li>
+                    <li><a href="./relatorio.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="context-bar">
+            <div>
+                <label for="fazenda-ativa"><strong>Fazenda Ativa:</strong></label>
+                <select id="fazenda-ativa" name="fazenda">
+                    <option value="">Carregando...</option>
+                </select>
+            </div>
+            <div>
+                <span>Olá, Usuário</span> | <a href="/logout" class="text-link">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside class="sidebar" aria-label="Menu Contextual">
+            <h2>Vacinas e Sanidade</h2>
+            <nav>
+                <ul>
+                    <li><a href="#secao-formulario" onclick="prepararNovaVacina()">+ Cadastrar vacina</a></li>
+                    <li><a href="#secao-aplicacao">Registrar aplicação</a></li>
+                    <li><a href="#secao-pesquisa" onclick="focarPesquisa()">Catálogo e estoque</a></li>
+                    <li><a href="#secao-historico">Histórico sanitário</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <div id="alerta-sucesso" class="alert alert-success" style="display: none;"></div>
+            <div id="alerta-erro" class="alert alert-danger" style="display: none;"></div>
+
+            <!-- RESUMO SANITÁRIO -->
+            <section class="section" id="secao-resumo">
+                <div class="section-header">
+                    <h2 class="section-title">Resumo Sanitário e Estoque</h2>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Lotes de Vacina</h3>
+                        <div class="stat-value" id="stat-total-vacinas">0</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Doses em Estoque</h3>
+                        <div class="stat-value" id="stat-total-doses">0</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Estoque Baixo (&le; 15)</h3>
+                        <div class="stat-value" id="stat-estoque-baixo">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Lotes Vencidos</h3>
+                        <div class="stat-value" id="stat-vencidas">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 1: CADASTRO E EDIÇÃO DO CATÁLOGO DE VACINAS -->
+            <section class="section" id="secao-formulario">
+                <div class="section-header">
+                    <h2 class="section-title" id="titulo-form-vacina">Cadastrar Nova Vacina no Catálogo</h2>
+                </div>
+
+                <form id="form-vacina">
+                    <input type="hidden" id="vacina-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Nome da Vacina *</label>
+                            <input type="text" id="nome" class="form-control" maxlength="100" required placeholder="Ex: Febre Aftosa, Brucelose B19, Raiva">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="laboratorio">Laboratório / Fabricante</label>
+                            <input type="text" id="laboratorio" class="form-control" maxlength="80" placeholder="Ex: Ourofino, Zoetis, MSD">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doencaAlvo">Doença-Alvo</label>
+                            <input type="text" id="doencaAlvo" class="form-control" maxlength="80" placeholder="Ex: Febre Aftosa, Clostridiose">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="obrigatoria">Classificação *</label>
+                            <select id="obrigatoria" class="form-control" required>
+                                <option value="true">Obrigatória (Campanha Oficial)</option>
+                                <option value="false" selected>Preventiva / Opcional</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numeroLote">Número do Lote *</label>
+                            <input type="text" id="numeroLote" class="form-control" maxlength="40" required placeholder="Ex: LOTE-2026A">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dataValidade">Data de Validade *</label>
+                            <input type="date" id="dataValidade" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dosesEstoque">Doses em Estoque *</label>
+                            <input type="number" id="dosesEstoque" class="form-control" min="0" required placeholder="Ex: 50">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="carenciaAbateDias">Carência Abate (dias) *</label>
+                            <input type="number" id="carenciaAbateDias" class="form-control" min="0" value="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="intervaloReforcoDias">Intervalo Reforço (dias) *</label>
+                            <input type="number" id="intervaloReforcoDias" class="form-control" min="0" value="365" required placeholder="0 = Dose única">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fornecedorId">Fornecedor / Agropecuária</label>
+                            <select id="fornecedorId" class="form-control">
+                                <option value="">Selecione um fornecedor (Opcional)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prepararNovaVacina()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btn-salvar-vacina">Salvar Vacina</button>
+                    </div>
+                </form>
+            </section>
+
+                        <!-- SEÇÃO 2: REGISTRAR APLICAÇÃO SANITÁRIA -->
+            <section class="section" id="secao-aplicacao">
+                <div class="section-header">
+                    <h2 class="section-title">Registrar Aplicação de Vacina no Rebanho</h2>
+                </div>
+
+                <form id="form-aplicacao">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="aplicacao-vacinaId">Vacina / Lote Disponível *</label>
+                            <select id="aplicacao-vacinaId" class="form-control" required>
+                                <option value="">Selecione a vacina...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aplicacao-animalId">Animal (Brinco) *</label>
+                            <select id="aplicacao-animalId" class="form-control" required>
+                                <option value="">Selecione o animal...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aplicacao-data">Data da Aplicação *</label>
+                            <input type="date" id="aplicacao-data" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aplicacao-veterinario">Veterinário / Responsável (CRMV)</label>
+                            <input type="text" id="aplicacao-veterinario" class="form-control" maxlength="100" placeholder="Ex: Dr. Carlos Silva - CRMV-SP 12345">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aplicacao-observacoes">Observações do Manejo</label>
+                        <input type="text" id="aplicacao-observacoes" class="form-control" placeholder="Ex: 1ª dose campanha semestral, aplicação subcutânea...">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-info" id="btn-registrar-aplicacao">Confirmar Aplicação</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SEÇÃO 3: CATÁLOGO E ESTOQUE DE VACINAS -->
+            <section class="section" id="secao-listagem">
+                <div class="section-header" id="secao-pesquisa">
+                    <h2 class="section-title">Catálogo e Estoque de Vacinas</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-busca">Pesquisar (Vacina, Laboratório ou Doença)</label>
+                        <input type="text" id="filtro-busca" class="form-control" placeholder="Digite para filtrar...">
+                    </div>
+
+                    <div class="form-group" style="max-width: 220px;">
+                        <label for="filtro-status">Situação do Estoque</label>
+                        <select id="filtro-status" class="form-control">
+                            <option value="TODOS">Todas</option>
+                            <option value="DISPONIVEL">Disponíveis</option>
+                            <option value="BAIXO">Estoque Baixo</option>
+                            <option value="VENCIDA">Vencidas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Vacina</th>
+                                <th>Laboratório</th>
+                                <th>Doença-Alvo</th>
+                                <th>Tipo</th>
+                                <th>Lote</th>
+                                <th>Validade</th>
+                                <th>Estoque</th>
+                                <th>Carência / Reforço</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-vacinas">
+                            <tr>
+                                <td colspan="9" style="text-align: center;">Carregando vacinas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 4: HISTÓRICO DE APLICAÇÕES SANITÁRIAS -->
+            <section class="section" id="secao-historico">
+                <div class="section-header">
+                    <h2 class="section-title">Histórico de Aplicações Sanitárias</h2>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Data Aplicação</th>
+                                <th>Brinco</th>
+                                <th>Vacina</th>
+                                <th>Lote</th>
+                                <th>Próximo Reforço</th>
+                                <th>Veterinário / Resp.</th>
+                                <th>Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-aplicacoes">
+                            <tr>
+                                <td colspan="7" style="text-align: center;">Carregando histórico sanitário...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/vacina.js"></script>
+</body>
+</html>
