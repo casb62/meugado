@@ -262,7 +262,7 @@ async function editarPiquete(id) {
 document.getElementById('capacidadeUa').value = p.capacidadeUa || '';
 document.getElementById('status').value = p.status;
 document.getElementById('dataInicioOcupacao').value = p.dataInicioOcupacao || '';
-document.getElementById('titulo-form').textContent = Editando Piquete #${p.id};
+document.getElementById('titulo-form').textContent = `Editando Piquete #${p.id}`;
 document.getElementById('btn-salvar').textContent = 'Atualizar';
 document.getElementById('secao-formulario').scrollIntoView({ behavior: 'smooth' });
 document.getElementById('nome').focus();
@@ -273,9 +273,9 @@ exibirMensagem('erro', error.message);
 
 // Excluir piquete (DELETE /{id})
 async function excluirPiquete(id, nome) {
-if (!confirm(Deseja realmente excluir o piquete "${nome}"?)) return;
+if (!confirm(`Deseja realmente excluir o piquete "${nome}"?`)) return;
 try {
-const response = await fetch(${API_PIQUETES}/${id}, { method: 'DELETE' });
+const response = await fetch(`${API_PIQUETES}/${id}`, { method: 'DELETE' });
 if (response.ok) {
 exibirMensagem('sucesso', 'Piquete excluído com sucesso!');
 carregarPiquetes();

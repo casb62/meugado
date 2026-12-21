@@ -6,7 +6,7 @@ const slidesBanner = [
         titulo: 'Nutrição Animal e Suplementos Agro:',
         descricao: 'Aumente o ganho de peso do seu rebanho na seca com condições especiais.',
         textoBotao: 'Saiba mais',
-        link: 'https://www.mercadolivre.com.br/suplemento-equino-muscle-horse-turbo-organnact-6kg/p/MLB26259950?pdp_filters=item_id%3AMLB7698190642&from=gshop&matt_tool=54397065&matt_word=&matt_source=google&matt_campaign_id=23440873623&matt_ad_group_id=194474617434&matt_match_type=&matt_network=g&matt_device=c&matt_creative=792396421420&matt_keyword=&matt_ad_position=&matt_ad_type=pla&matt_merchant_id=735128761&matt_product_id=MLB26259950-product&matt_product_partition_id=2519427861834&matt_target_id=aud-2494700565291%3Apla-2519427861834&cq_src=google_ads&cq_cmp=23440873623&cq_net=g&cq_plt=gp&cq_med=pla&gad_source=1&gad_campaignid=23440873623&gbraid=0AAAAAD93qcCknwfSQkFVNuRaUeKoVJyyx&gclid=Cj0KCQiA0JPZBhDlARIsABD51_E_B9RK_KAWacMBCEbUeKQjoxo460sflEi9H0bN1W5816bXBfa96q0aAqYZEALw_wcB" target="_blank" rel="noopener noreferrer" class="btn btn-info btn-sm">Saiba mais</a>'
+        link: 'https://mercadolivre.com.br>Saiba mais</a>'
     },
     {
         imagem: './images/bezerros.jpeg',

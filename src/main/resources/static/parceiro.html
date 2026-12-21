@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parceiros - MeuGado</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="top-nav">
+            <div class="logo">Meu<span>Gado</span></div>
+            <nav class="global-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./usuario.html">Usuários</a></li>
+                    <li><a href="./propriedade.html">Propriedades</a></li>
+                    <li><a href="./animal.html">Animais</a></li>
+                    <li><a href="./vacina.html">Vacinas</a></li>
+                    <li><a href="./parceiro.html" class="ativo">Parceiros</a></li>
+                    <li><a href="./relatorio.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="context-bar">
+            <div>
+                <label for="fazenda-ativa"><strong>Fazenda Ativa:</strong></label>
+                <select id="fazenda-ativa" name="fazenda">
+                    <option value="">Carregando...</option>
+                </select>
+            </div>
+            <div>
+                <span>Olá, Usuário</span> | <a href="/logout" class="text-link">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside class="sidebar" aria-label="Menu Contextual">
+            <h2>Parceiros</h2>
+            <nav>
+                <ul>
+                    <li><a href="#secao-formulario" onclick="prepararNovoCadastro()">+ Cadastrar parceiro</a></li>
+                    <li><a href="#secao-listagem" onclick="filtrarPorMenu('TODOS')">Todos os parceiros</a></li>
+                    <li><a href="#secao-listagem" onclick="filtrarPorMenu('CLIENTE')">Clientes (Compradores)</a></li>
+                    <li><a href="#secao-listagem" onclick="filtrarPorMenu('FORNECEDOR')">Fornecedores (Gado/Insumos)</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <div id="alerta-sucesso" class="alert alert-success" style="display: none;"></div>
+            <div id="alerta-erro" class="alert alert-danger" style="display: none;"></div>
+
+            <section class="section" id="secao-resumo">
+                <div class="section-header">
+                    <h2 class="section-title">Resumo Comercial</h2>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Total de Parceiros</h3>
+                        <div class="stat-value" id="stat-total">0</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Clientes Ativos</h3>
+                        <div class="stat-value" id="stat-clientes">0</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Fornecedores Ativos</h3>
+                        <div class="stat-value" id="stat-fornecedores">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="secao-formulario">
+                <div class="section-header">
+                    <h2 class="section-title" id="titulo-form">Cadastrar Novo Parceiro</h2>
+                </div>
+
+                <form id="form-parceiro">
+                    <input type="hidden" id="parceiro-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tipoPessoa">Tipo de Pessoa *</label>
+                            <select id="tipoPessoa" class="form-control" required>
+                                <option value="PF">Pessoa Física (PF)</option>
+                                <option value="PJ" selected>Pessoa Jurídica (PJ)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nomeRazaoSocial">Nome / Razão Social *</label>
+                            <input type="text" id="nomeRazaoSocial" class="form-control" maxlength="120" required
+                                placeholder="Ex: Frigorífico Boi Gordo Ltda">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cpfCnpj">CPF / CNPJ *</label>
+                            <input type="text" id="cpfCnpj" class="form-control" maxlength="18" required
+                                placeholder="00.000.000/0001-00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categoria">Categoria *</label>
+                            <select id="categoria" class="form-control" required>
+                                <option value="PECUARISTA">Pecuarista / Criador</option>
+                                <option value="FRIGORIFICO">Frigorífico</option>
+                                <option value="AGROPECUARIA">Casa Agropecuária / Laboratório</option>
+                                <option value="LEILAO">Leilão / Feira</option>
+                                <option value="OUTRO" selected>Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inscricaoEstadual">Inscrição Estadual (IE)</label>
+                            <input type="text" id="inscricaoEstadual" class="form-control" maxlength="20"
+                                placeholder="Opcional (necessário para GTA)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="codigoEstabelecimento">Código Estabelecimento (GTA)</label>
+                            <input type="text" id="codigoEstabelecimento" class="form-control" maxlength="30"
+                                placeholder="Opcional">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone">Telefone / WhatsApp</label>
+                            <input type="text" id="telefone" class="form-control" maxlength="20"
+                                placeholder="(19) 99999-9999">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" class="form-control" maxlength="120"
+                                placeholder="contato@empresa.com.br">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="municipio">Município</label>
+                            <input type="text" id="municipio" class="form-control" maxlength="80"
+                                placeholder="Ex: Mococa">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="uf">UF</label>
+                            <input type="text" id="uf" class="form-control" maxlength="2" placeholder="SP"
+                                style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Papel Comercial *</label>
+                            <div style="display: flex; gap: 1.5rem; padding-top: 0.5rem;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.4rem; font-weight: normal; cursor: pointer;">
+                                    <input type="checkbox" id="ehCliente" checked> Cliente (Comprador)
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.4rem; font-weight: normal; cursor: pointer;">
+                                    <input type="checkbox" id="ehFornecedor"> Fornecedor (Gado / Insumos)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prepararNovoCadastro()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar Parceiro</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="section" id="secao-listagem">
+                <div class="section-header" id="secao-pesquisa">
+                    <h2 class="section-title">Parceiros Cadastrados</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-busca">Pesquisar (Nome, CPF/CNPJ ou Município)</label>
+                        <input type="text" id="filtro-busca" class="form-control" placeholder="Digite para filtrar...">
+                    </div>
+                    <div class="form-group" style="max-width: 200px;">
+                        <label for="filtro-papel">Papel</label>
+                        <select id="filtro-papel" class="form-control">
+                            <option value="TODOS">Todos</option>
+                            <option value="CLIENTE">Somente Clientes</option>
+                            <option value="FORNECEDOR">Somente Fornecedores</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="max-width: 200px;">
+                        <label for="filtro-categoria">Categoria</label>
+                        <select id="filtro-categoria" class="form-control">
+                            <option value="TODAS">Todas</option>
+                            <option value="PECUARISTA">Pecuarista</option>
+                            <option value="FRIGORIFICO">Frigorífico</option>
+                            <option value="AGROPECUARIA">Agropecuária</option>
+                            <option value="LEILAO">Leilão</option>
+                            <option value="OUTRO">Outro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nome / Razão Social</th>
+                                <th>Tipo</th>
+                                <th>CPF / CNPJ</th>
+                                <th>Papel</th>
+                                <th>Categoria</th>
+                                <th>Telefone</th>
+                                <th>Município / UF</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-parceiros">
+                            <tr>
+                                <td colspan="9" style="text-align: center;">Carregando parceiros...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/parceiro.js"></script>
+</body>
+
+</html>
