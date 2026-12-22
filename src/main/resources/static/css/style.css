@@ -48,6 +48,10 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--bg-superficie);
     color: var(--texto-principal);
@@ -212,7 +216,7 @@ a {
 }
 
 /* ==========================================================================
-   5. TELAS DE LOGIN E CADASTRO (COMPATÍVEL COM SUAS CLASSES ATUAIS)
+   5. TELAS DE LOGIN E CADASTRO
    ========================================================================== */
 .container {
     display: flex;
@@ -221,7 +225,6 @@ a {
     background-color: var(--bg-superficie);
 }
 
-/* Lado Esquerdo: Identidade Visual */
 .left-side {
     flex: 2;
     background: linear-gradient(135deg, var(--verde-floresta) 0%, var(--verde-medio) 65%, var(--terracota) 100%);
@@ -247,7 +250,6 @@ a {
     opacity: 0.95;
 }
 
-/* Lado Direito: Caixa de Formulário */
 .right-side {
     flex: 1.2;
     background-color: var(--bg-superficie);
@@ -428,65 +430,46 @@ header {
 
 .workspace .sidebar {
     position: static;
-    width: 240px;
+    width: 250px;
     flex-shrink: 0;
     background-color: var(--bg-sistema);
     border-right: 1px solid var(--borda-cor);
     padding: 1.5rem 1rem;
-}
 
+    }
 .workspace .sidebar h2 {
-    font-size: 1.1rem;
-    color: var(--verde-floresta);
-    padding-bottom: 0.6rem;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid var(--terracota);
+font-size: 1.1rem;
+color: var(--verde-floresta);
+padding-bottom: 0.6rem;
+margin-bottom: 1rem;
+border-bottom: 2px solid var(--terracota);
 }
-
 .workspace .sidebar ul {
-    list-style: none;
+list-style: none;
 }
-
 .workspace .sidebar li {
-    margin-bottom: 0.4rem;
+margin-bottom: 0.4rem;
 }
-
 .workspace .sidebar a {
-    display: block;
-    padding: 0.6rem 0.85rem;
-    border-radius: var(--border-radius);
-    color: var(--texto-principal);
-    font-weight: 500;
-    transition: background-color 0.2s, color 0.2s;
+display: block;
+padding: 0.6rem 0.85rem;
+border-radius: var(--border-radius);
+color: var(--texto-principal);
+font-weight: 500;
+transition: background-color 0.2s, color 0.2s;
 }
-
-.workspace .sidebar a:hover {
-    background-color: var(--indigo-suave);
-    color: var(--indigo-triade);
-    font-weight: 600;
+.workspace .sidebar a:hover,
+.workspace .sidebar a.ativo {
+background-color: var(--indigo-suave);
+color: var(--indigo-triade);
+font-weight: 600;
 }
-
 .workspace .content-area {
-    flex: 1;
-    padding: 2rem 2.5rem;
-    background-color: var(--bg-superficie);
-    overflow-x: auto;
+flex: 1;
+padding: 2rem 2.5rem;
+background-color: var(--bg-superficie);
+overflow-x: auto;
 }
-
-@media (max-width: 768px) {
-    .workspace {
-        flex-direction: column;
-    }
-    .workspace .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--borda-cor);
-    }
-    .workspace .content-area {
-        padding: 1.25rem;
-    }
-}
-
 /* ==========================================================================
 8. SEÇÕES PLANAS (SEM CARDS), INDICADORES EM LINHA E BARRA DE FILTROS
 ========================================================================== */
@@ -513,6 +496,7 @@ color: var(--verde-floresta);
 margin-bottom: 2.5rem;
 padding-bottom: 2rem;
 border-bottom: 1px solid var(--borda-cor);
+scroll-margin-top: 120px;
 }
 .section:last-child {
 border-bottom: none;
@@ -539,7 +523,7 @@ display: grid;
 grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 gap: 1.5rem;
 padding: 1.25rem 0;
-margin-bottom: 2rem;
+margin-bottom: 1.5rem;
 border-top: 1px solid var(--borda-cor);
 border-bottom: 1px solid var(--borda-cor);
 }
@@ -560,7 +544,7 @@ color: var(--texto-secundario);
 margin-bottom: 0.25rem;
 }
 .stat-item .stat-value {
-font-size: 1.6rem;
+font-size: 1.5rem;
 font-weight: 700;
 color: var(--texto-principal);
 }
@@ -579,7 +563,7 @@ flex: 1;
 min-width: 180px;
 }
 /* ==========================================================================
-9. TABELAS DE LISTAGEM (CRUD) E BADGES DE STATUS
+9. TABELAS DE LISTAGEM (CRUD / RELATÓRIOS) E BADGES DE STATUS
 ========================================================================== */
 .table-responsive {
 width: 100%;
@@ -646,7 +630,94 @@ background-color: var(--indigo-suave);
 color: var(--indigo-triade);
 }
 /* ==========================================================================
-10. RESPONSIVIDADE E IMPRESSÃO DE RELATÓRIOS
+10. BANNER DE PUBLICIDADE NO TOPO
+========================================================================== */
+.ad-banner {
+background-color: var(--terracota-suave);
+border-bottom: 2px solid var(--terracota);
+padding: 0.65rem 1.5rem;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 1rem;
+width: 100%;
+}
+.ad-content {
+display: flex;
+align-items: center;
+gap: 1rem;
+flex: 1;
+min-width: 260px;
+transition: opacity 0.3s ease-in-out;
+}
+.ad-fade {
+opacity: 0.2;
+}
+.ad-image {
+width: 110px;
+height: 55px;
+object-fit: cover;
+border-radius: var(--border-radius);
+border: 1px solid var(--terracota);
+flex-shrink: 0;
+}
+.ad-text {
+font-size: 0.9rem;
+color: var(--texto-principal);
+line-height: 1.4;
+}
+.ad-text .badge {
+margin-right: 0.4rem;
+vertical-align: middle;
+}
+.ad-actions {
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+.ad-close {
+background: transparent;
+border: none;
+font-size: 1.4rem;
+line-height: 1;
+color: var(--texto-secundario);
+cursor: pointer;
+padding: 0 0.3rem;
+}
+.ad-close:hover {
+color: var(--perigo);
+}
+/* ==========================================================================
+11. RODAPÉ DO SISTEMA (CONTADOR DE ACESSOS E USUÁRIOS ON-LINE)
+========================================================================== */
+.app-footer {
+background-color: var(--bg-sistema);
+border-top: 2px solid var(--verde-medio);
+padding: 0.9rem 1.5rem;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 1rem;
+font-size: 0.88rem;
+color: var(--texto-secundario);
+}
+.footer-stats {
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+.online-dot {
+display: inline-block;
+width: 8px;
+height: 8px;
+background-color: var(--sucesso);
+border-radius: 50%;
+margin-right: 5px;
+}
+/* ==========================================================================
+12. RESPONSIVIDADE (MOBILE E TABLET)
 ========================================================================== */
 @media (max-width: 768px) {
 .container {
@@ -656,154 +727,71 @@ flex-direction: column;
 .right-side {
 padding: 32px 20px;
 }
-.sidebar {
+.workspace {
+flex-direction: column;
+}
+.workspace .sidebar {
 width: 100%;
-height: auto;
-position: static;
 border-right: none;
 border-bottom: 1px solid var(--borda-cor);
+}
+.workspace .content-area {
+padding: 1.25rem;
 }
 .main-content {
 margin-left: 0;
 padding: 1.25rem;
 }
+.ad-banner {
+padding: 0.75rem 1rem;
 }
-/* Regras automáticas ao imprimir ou gerar PDF de Relatórios */
+.ad-image {
+width: 80px;
+height: 48px;
+}
+}
+/* ==========================================================================
+13. IMPRESSÃO E EXPORTAÇÃO PARA PDF DE RELATÓRIOS
+========================================================================== */
 @media print {
+header,
 .topbar,
 .sidebar,
 .filter-bar,
 .form-actions,
 .table-actions,
-.btn {
+.btn,
+.ad-banner,
+.app-footer,
+.no-print {
 display: none !important;
 }
+.workspace {
+display: block !important;
+}
+.content-area,
 .main-content {
 margin: 0 !important;
 padding: 0 !important;
+overflow: visible !important;
 }
 .section {
+border-bottom: 1px solid #cccccc !important;
+page-break-inside: avoid;
+}
+/* Impressão individual: oculta as demais seções quando um botão específico é clicado */
+body.imprimindo-secao .section {
+display: none !important;
+}
+body.imprimindo-secao .section.secao-alvo-impressao {
+display: block !important;
 border-bottom: none !important;
 }
+/* Garante cores nos cabeçalhos das tabelas ao salvar PDF */
+.table thead {
+background-color: #1b4332 !important;
+color: #ffffff !important;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
 }
-
-/* ==========================================================================
-   11 - BANNER DE PUBLICIDADE NO TOPO
-   ========================================================================== */
-.ad-banner {
-    background-color: var(--terracota-suave);
-    border-bottom: 2px solid var(--terracota);
-    padding: 0.65rem 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-}
-
-.ad-content {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex: 1;
-    min-width: 260px;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.ad-fade {
-    opacity: 0.2;
-}
-
-.ad-image {
-    width: 110px;
-    height: 55px;
-    object-fit: cover;
-    border-radius: var(--border-radius);
-    border: 1px solid var(--terracota);
-    flex-shrink: 0;
-}
-
-.ad-text {
-    font-size: 0.9rem;
-    color: var(--texto-principal);
-    line-height: 1.4;
-}
-
-.ad-text .badge {
-    margin-right: 0.4rem;
-    vertical-align: middle;
-}
-
-.ad-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.ad-close {
-    background: transparent;
-    border: none;
-    font-size: 1.4rem;
-    line-height: 1;
-    color: var(--texto-secundario);
-    cursor: pointer;
-    padding: 0 0.3rem;
-}
-
-.ad-close:hover {
-    color: var(--perigo);
-}
-
-@media (max-width: 768px) {
-    .ad-banner {
-        padding: 0.75rem 1rem;
-    }
-    .ad-image {
-        width: 80px;
-        height: 48px;
-    }
-}
-
-@media print {
-    .ad-banner {
-        display: none !important;
-    }
-}
-
-/* ==========================================================================
-   12 - RODAPÉ DO SISTEMA (CONTADOR DE ACESSOS E USUÁRIOS ON-LINE)
-   ========================================================================== */
-.app-footer {
-    background-color: var(--bg-sistema);
-    border-top: 2px solid var(--verde-medio);
-    padding: 0.9rem 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    font-size: 0.88rem;
-    color: var(--texto-secundario);
-}
-
-.footer-stats {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.online-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background-color: var(--sucesso);
-    border-radius: 50%;
-    margin-right: 5px;
-}
-
-@media print {
-    .app-footer {
-        display: none !important;
-    }
 }

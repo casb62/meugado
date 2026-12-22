@@ -246,9 +246,9 @@ async function editarParceiro(id) {
 
 async function excluirParceiro(id, nome) {
 
-    if (!confirm(Deseja realmente excluir o parceiro "${nome}"?)) return;
+    if (!confirm(`Deseja realmente excluir o parceiro "${nome}"?`)) return;
 try {
-const response = await fetch(${API_PARCEIROS}/${id}, { method: 'DELETE' });
+const response = await fetch(`${API_PARCEIROS}/${id}`, { method: 'DELETE' });
 if (response.ok) {
 exibirMensagem('sucesso', 'Parceiro excluído com sucesso!');
 await carregarParceiros();

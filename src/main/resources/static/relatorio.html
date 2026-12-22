@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - MeuGado</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-nav">
+            <div class="logo">Meu<span>Gado</span></div>
+            <nav class="global-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./usuario.html">Usuários</a></li>
+                    <li><a href="./propriedade.html">Propriedades</a></li>
+                    <li><a href="./animal.html">Animais</a></li>
+                    <li><a href="./vacina.html">Vacinas</a></li>
+                    <li><a href="./parceiro.html">Parceiros</a></li>
+                    <li><a href="./relatorio.html" class="ativo">Relatórios</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="context-bar">
+            <div>
+                <label for="fazenda-ativa"><strong>Fazenda Ativa:</strong></label>
+                <select id="fazenda-ativa" name="fazenda">
+                    <option value="">Carregando...</option>
+                </select>
+            </div>
+            <div>
+                <span>Olá, Usuário</span> | <a href="/logout" class="text-link">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <!-- LADO ESQUERDO: MENU DE TIPOS DE RELATÓRIO -->
+        <aside class="sidebar" aria-label="Tipos de Relatório">
+            <h2>Relatórios</h2>
+            <nav>
+                <ul>
+                    <li><a href="#rel-1">1. Sexo e Faixa Etária (GTA)</a></li>
+                    <li><a href="#rel-2">2. Inventário com Idades</a></li>
+                    <li><a href="#rel-3">3. Crias por Matriz</a></li>
+                    <li><a href="#rel-4">4. Histórico de Baixas</a></li>
+                    <li><a href="#rel-5">5. Sanidade e Vacinação</a></li>
+                    <li><a href="#rel-6">6. Ocupação de Pastos</a></li>
+                    <li><a href="#rel-7">7. Carência de Abate</a></li>
+                    <li><a href="#rel-8">8. Financeiro (Compras/Vendas)</a></li>
+                    <li><a href="#rel-9">9. Lotação por Piquete</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- LADO DIREITO: CONTEÚDO DOS RELATÓRIOS -->
+        <main class="content-area">
+            <div class="page-header">
+                <h1>Relatórios — <span id="nome-fazenda-relatorio">Fazenda</span></h1>
+                <button type="button" class="btn btn-terracota" onclick="imprimirTudo()">Imprimir / PDF Completo</button>
+            </div>
+
+            <!-- 1. ESTRATIFICAÇÃO DO REBANHO POR SEXO E FAIXA ETÁRIA (GTA) -->
+            <section class="section" id="rel-1">
+                <div class="section-header">
+                    <h2 class="section-title">1. Estratificação do Rebanho por Sexo e Faixa Etária (Oficial / GTA)</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-1')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Rebanho Ativo</h3>
+                        <div class="stat-value" id="kpi-ativos">0</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Machos</h3>
+                        <div class="stat-value" id="kpi-machos">0 (0%)</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Fêmeas</h3>
+                        <div class="stat-value" id="kpi-femeas">0 (0%)</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Sexo</th>
+                                <th>Faixa Etária</th>
+                                <th>Classificação / Alerta Sanitário</th>
+                                <th>Quantidade</th>
+                                <th>% do Rebanho Ativo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-estratificacao">
+                            <tr><td colspan="5" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                        <tfoot id="rodape-estratificacao" style="font-weight: bold; background-color: var(--bg-sistema);"></tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2. INVENTÁRIO DETALHADO DO REBANHO COM IDADE CALCULADA -->
+            <section class="section" id="rel-2">
+                <div class="section-header">
+                    <h2 class="section-title">2. Inventário Detalhado do Rebanho (Com Idade Calculada)</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-2')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-inv-busca">Pesquisar (Brinco, Apelido ou Raça)</label>
+                        <input type="text" id="filtro-inv-busca" class="form-control" placeholder="Digite para filtrar...">
+                    </div>
+                    <div class="form-group" style="max-width: 160px;">
+                        <label for="filtro-inv-sexo">Sexo</label>
+                        <select id="filtro-inv-sexo" class="form-control">
+                            <option value="TODOS">Todos</option>
+                            <option value="M">Machos</option>
+                            <option value="F">Fêmeas</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="max-width: 220px;">
+                        <label for="filtro-inv-faixa">Faixa Etária</label>
+                        <select id="filtro-inv-faixa" class="form-control">
+                            <option value="TODAS">Todas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Brinco</th>
+                                <th>Apelido</th>
+                                <th>Raça</th>
+                                <th>Sexo</th>
+                                <th>Nascimento</th>
+                                <th>Idade (Dias)</th>
+                                <th>Idade (Meses)</th>
+                                <th>Faixa Etária</th>
+                                <th>Piquete</th>
+                                <th>Peso (kg)</th>
+                                <th>Mãe</th>
+                                <th>Crias</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-inventario">
+                            <tr><td colspan="12" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. PESQUISA DO NÚMERO DE CRIAS POR MATRIZ -->
+            <section class="section" id="rel-3">
+                <div class="section-header">
+                    <h2 class="section-title">3. Número de Crias por Matriz</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-3')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-matriz-busca">Pesquisar Matriz (Brinco, Apelido ou Raça)</label>
+                        <input type="text" id="filtro-matriz-busca" class="form-control" placeholder="Ex: 0010 ou Mimosa...">
+                    </div>
+                    <div class="form-group" style="max-width: 200px;">
+                        <label for="filtro-matriz-crias">Filtrar Produção</label>
+                        <select id="filtro-matriz-crias" class="form-control">
+                            <option value="TODAS">Todas as fêmeas</option>
+                            <option value="COM_CRIAS">Com pelo menos 1 cria</option>
+                            <option value="SEM_CRIAS">Sem crias registradas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Brinco Matriz</th>
+                                <th>Apelido</th>
+                                <th>Raça</th>
+                                <th>Idade</th>
+                                <th>Status</th>
+                                <th>Total de Crias</th>
+                                <th>Machos / Fêmeas</th>
+                                <th>Brincos das Crias</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-matrizes">
+                            <tr><td colspan="8" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+                       <!-- 4. HISTÓRICO DE BAIXAS COM DESCRIÇÃO DO MOTIVO -->
+            <section class="section" id="rel-4">
+                <div class="section-header">
+                    <h2 class="section-title">4. Histórico de Baixas (Vendas e Óbitos com Motivo)</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-4')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item stat-terracota">
+                        <h3>Total Vendidos</h3>
+                        <div class="stat-value" id="kpi-vendidos">0 (0%)</div>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Total Mortos</h3>
+                        <div class="stat-value" id="kpi-mortos">0 (0%)</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Brinco</th>
+                                <th>Sexo</th>
+                                <th>Motivo</th>
+                                <th>Data Baixa</th>
+                                <th>Cliente / Causa da Morte</th>
+                                <th>GTA Saída</th>
+                                <th>Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-baixas">
+                            <tr><td colspan="7" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. SANIDADE E VACINAÇÃO -->
+            <section class="section" id="rel-5">
+                <div class="section-header">
+                    <h2 class="section-title">5. Sanidade e Vacinação</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-5')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Data Aplicação</th>
+                                <th>Brinco</th>
+                                <th>Vacina</th>
+                                <th>Lote</th>
+                                <th>Próximo Reforço</th>
+                                <th>Veterinário / Resp.</th>
+                                <th>Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-sanidade">
+                            <tr><td colspan="7" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 6. OCUPAÇÃO DE PASTOS E LOTAÇÃO GERAL -->
+            <section class="section" id="rel-6">
+                <div class="section-header">
+                    <h2 class="section-title">6. Ocupação de Pastos e Lotação Geral da Fazenda</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-6')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Área Total da Fazenda</h3>
+                        <div class="stat-value" id="kpi-area-fazenda">0,00 ha</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Área em Piquetes</h3>
+                        <div class="stat-value" id="kpi-area-piquetes">0,00 ha</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Total de UA Ativas</h3>
+                        <div class="stat-value" id="kpi-ua-total">0,00 UA</div>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Taxa de Lotação Média</h3>
+                        <div class="stat-value" id="kpi-lotacao-geral">0,00 UA / ha</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Piquete</th>
+                                <th>Tipo de Capim</th>
+                                <th>Status</th>
+                                <th>Início Ocupação</th>
+                                <th>Tempo Ocupado</th>
+                                <th>Área (ha)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-ocupacao">
+                            <tr><td colspan="6" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 7. CÁLCULO DE CARÊNCIA DE ABATE -->
+            <section class="section" id="rel-7">
+                <div class="section-header">
+                    <h2 class="section-title">7. Cálculo de Carência de Abate</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-7')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Brinco</th>
+                                <th>Apelido</th>
+                                <th>Vacina Aplicada</th>
+                                <th>Lote</th>
+                                <th>Data Aplicação</th>
+                                <th>Carência (Dias)</th>
+                                <th>Liberado para Abate em</th>
+                                <th>Situação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-carencia">
+                            <tr><td colspan="8" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 8. RELATÓRIO FINANCEIRO DE MOVIMENTAÇÃO ANIMAL -->
+            <section class="section" id="rel-8">
+                <div class="section-header">
+                    <h2 class="section-title">8. Relatório Financeiro de Movimentação Animal</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-8')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Total de Vendas (+)</h3>
+                        <div class="stat-value" id="fin-vendas">R$ 0,00</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Total de Compras (-)</h3>
+                        <div class="stat-value" id="fin-compras">R$ 0,00</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Saldo (Vendas - Compras)</h3>
+                        <div class="stat-value" id="fin-saldo">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Operação</th>
+                                <th>Data</th>
+                                <th>Brinco</th>
+                                <th>Parceiro (Cliente / Fornecedor)</th>
+                                <th>GTA</th>
+                                <th>Peso (kg)</th>
+                                <th>Valor (R$)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-financeiro">
+                            <tr><td colspan="7" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 9. LOTAÇÃO DETALHADA POR PIQUETE -->
+            <section class="section" id="rel-9">
+                <div class="section-header">
+                    <h2 class="section-title">9. Lotação Detalhada por Piquete (UA / ha)</h2>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="imprimirSecao('rel-9')">Imprimir / Salvar PDF</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Piquete</th>
+                                <th>Área (ha)</th>
+                                <th>Cabeças</th>
+                                <th>Peso Total (kg)</th>
+                                <th>UA Atual (450 kg)</th>
+                                <th>Capacidade (UA)</th>
+                                <th>Lotação (UA / ha)</th>
+                                <th>Ocupação Capacidade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-lotacao-piquete">
+                            <tr><td colspan="8" style="text-align: center;">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/relatorio.js"></script>
+</body>
+</html>
