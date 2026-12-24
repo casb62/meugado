@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas - MeuGado</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-nav">
+            <div class="logo">Meu<span>Gado</span></div>
+            <nav class="global-menu" aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./usuario.html">Usuários</a></li>
+                    <li><a href="./propriedade.html">Propriedades</a></li>
+                    <li><a href="./animal.html">Animais</a></li>
+                    <li><a href="./vacina.html">Vacinas</a></li>
+                    <li><a href="./parceiro.html">Parceiros</a></li>
+                    <li><a href="./oferta.html" class="ativo">Ofertas</a></li>
+                    <li><a href="./relatorio.html">Relatórios</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="context-bar">
+            <div>
+                <label for="fazenda-ativa"><strong>Fazenda Ativa:</strong></label>
+                <select id="fazenda-ativa" name="fazenda">
+                    <option value="">Carregando...</option>
+                </select>
+            </div>
+            <div>
+                <span>Olá, Usuário</span> | <a href="/logout" class="text-link">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside class="sidebar" aria-label="Menu Contextual">
+            <h2>Ofertas</h2>
+            <nav>
+                <ul>
+                    <li><a href="#secao-formulario" onclick="prepararNovaOferta()">+ Publicar oferta</a></li>
+                    <li><a href="#secao-pesquisa" onclick="focarPesquisa()">Filtrar ofertas</a></li>
+                    <li><a href="#secao-mural" class="ativo">Mural de ofertas</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <div id="alerta-sucesso" class="alert alert-success" style="display: none;"></div>
+            <div id="alerta-erro" class="alert alert-danger" style="display: none;"></div>
+
+            <!-- RESUMO DO MURAL -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Resumo do Mural de Negócios</h2>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>Ofertas Ativas</h3>
+                        <div class="stat-value" id="stat-ofertas-ativas">0</div>
+                    </div>
+                    <div class="stat-item stat-terracota">
+                        <h3>Lotes de Gado</h3>
+                        <div class="stat-value" id="stat-ofertas-gado">0</div>
+                    </div>
+                    <div class="stat-item stat-indigo">
+                        <h3>Produtos e Insumos</h3>
+                        <div class="stat-value" id="stat-ofertas-produtos">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 1: PUBLICAR OFERTA COM UPLOAD DE FOTO -->
+            <section class="section" id="secao-formulario">
+                <div class="section-header">
+                    <h2 class="section-title" id="titulo-form-oferta">Publicar Nova Oferta no Mural</h2>
+                </div>
+
+                <form id="form-oferta">
+                    <input type="hidden" id="oferta-id">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tipoOferta">Tipo de Oferta *</label>
+                            <select id="tipoOferta" class="form-control" required>
+                                <option value="LOTE_GADO" selected>Lote de Gado / Animais</option>
+                                <option value="PRODUTO_AGRO">Produto / Insumo Agropecuário</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="titulo">Título do Anúncio *</label>
+                            <input type="text" id="titulo" class="form-control" maxlength="120" required placeholder="Ex: Lote com 30 Bezerros Nelore Desmamados">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="racaCategoria">Raça / Categoria</label>
+                            <input type="text" id="racaCategoria" class="form-control" maxlength="60" placeholder="Ex: Nelore, Angus, Sal Mineral">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantidade">Quantidade (Cabeças / Unidades) *</label>
+                            <input type="number" id="quantidade" class="form-control" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pesoMedioArrobas">Peso Médio (@) — Opcional</label>
+                            <input type="number" id="pesoMedioArrobas" class="form-control" step="0.01" min="0" placeholder="Ex: 7.50">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valorUnitario">Valor Unitário / Por Cabeça (R$)</label>
+                            <input type="number" id="valorUnitario" class="form-control" step="0.01" min="0" placeholder="Ex: 2350.00 (Opcional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefoneContato">Telefone / WhatsApp para Contato *</label>
+                            <input type="text" id="telefoneContato" class="form-control" maxlength="20" required placeholder="Ex: (19) 99999-9999">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fotoArquivo">Foto do Lote / Produto (JPG, PNG, WEBP)</label>
+                            <input type="file" id="fotoArquivo" class="form-control" accept="image/*" onchange="mostrarPreviewFoto(event)">
+                        </div>
+                    </div>
+
+                    <!-- Pré-visualização da foto escolhida -->
+                    <div id="box-preview-foto" style="display: none; margin-bottom: 1rem;">
+                        <p style="font-size: 0.85rem; color: var(--texto-secundario); margin-bottom: 0.4rem;">Pré-visualização da imagem:</p>
+                        <img id="img-preview" src="" alt="Pré-visualização" style="max-height: 140px; border-radius: var(--border-radius); border: 1px solid var(--borda-cor);">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao">Descrição Detalhada (Sanidade, Condições, Localização) *</label>
+                        <input type="text" id="descricao" class="form-control" required placeholder="Ex: Animais vacinados contra Aftosa e Clostridiose, excelente genética, retirada na fazenda.">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="prepararNovaOferta()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btn-salvar-oferta">Publicar Oferta</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SEÇÃO 2: LISTA DE OFERTAS DO MURAL -->
+            <section class="section" id="secao-mural">
+                <div class="section-header" id="secao-pesquisa">
+                    <h2 class="section-title">Ofertas Disponíveis</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="form-group">
+                        <label for="filtro-busca">Pesquisar (Título, Raça, Fazenda ou Cidade)</label>
+                        <input type="text" id="filtro-busca" class="form-control" placeholder="Digite para filtrar...">
+                    </div>
+                    <div class="form-group" style="max-width: 190px;">
+                        <label for="filtro-tipo">Tipo</label>
+                        <select id="filtro-tipo" class="form-control">
+                            <option value="TODOS">Todos os tipos</option>
+                            <option value="LOTE_GADO">Lotes de Gado</option>
+                            <option value="PRODUTO_AGRO">Produtos Agro</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="max-width: 180px;">
+                        <label for="filtro-status">Status</label>
+                        <select id="filtro-status" class="form-control">
+                            <option value="ATIVA" selected>Somente Ativas</option>
+                            <option value="TODAS">Todas</option>
+                            <option value="VENDIDA">Encerradas / Vendidas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Anúncio / Descrição</th>
+                                <th>Tipo</th>
+                                <th>Fazenda / Cidade</th>
+                                <th>Qtd / Peso</th>
+                                <th>Valor Unitário</th>
+                                <th>Contato</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-ofertas">
+                            <tr>
+                                <td colspan="9" style="text-align: center;">Carregando ofertas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/oferta.js?v=1"></script>
+</body>
+</html>
