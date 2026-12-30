@@ -795,3 +795,10 @@ color: #ffffff !important;
 print-color-adjust: exact;
 }
 }
+/* ==========================================================================
+   14. CONTROLE VISUAL DE PERMISSÕES (MODO SOMENTE VISUALIZAÇÃO)
+========================================================================== */
+body.somente-visualizacao .table-actions,
+body.somente-visualizacao th:last-child {
+    display: none !important;
+}
