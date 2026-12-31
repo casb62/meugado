@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /login.html
+Allow: /cadastro.html
+Disallow: /api/
+Sitemap: https://seudominio.com.br

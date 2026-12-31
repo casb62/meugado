@@ -24,7 +24,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 // 1. Recursos públicos e auto-cadastro
-                .requestMatchers("/login.html", "/cadastro.html", "/css/**", "/js/**", "/images/**", "/uploads/**").permitAll()
+                .requestMatchers("/login.html", "/cadastro.html", "/robots.txt", "/sitemap.xml", "/css/**", "/js/**", "/images/**", "/uploads/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/usuarios").permitAll()
 
                 // 2. Dados do usuário logado e estatísticas do rodapé
